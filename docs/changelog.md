@@ -11,3 +11,4 @@ up: "[[README]]"
 - 2026-12-11: Strafen untereinander, Befehl sichtbar, Kopier-Symbol statt Button (auch auf Befehle-Seite).
 - 2026-12-11: Label-Spalte feste Breite, Befehle bündig.
 - 2026-12-11: Farben an Mirage-Forum angepasst (schwarz + blau).
+- 2026-12-11: Forum-Link aus kopierten Befehlen entfernt.

@@ -98,7 +98,7 @@ function copy(text, btn) {
 }
 
 function build(rule, act, n, rep) {
-  const g = `§${rule.n} ${rule.t}${rep > 1 ? ` (${rep}. Vergehen)` : ""} | ${rule.th.url}`;
+  const g = `§${rule.n} ${rule.t}${rep > 1 ? ` (${rep}. Vergehen)` : ""}`;
   return TPL[act].cmd.replace("{id}", $("#pid").value.trim() || "ID").replace("{n}", n).replace("{g}", g);
 }
 

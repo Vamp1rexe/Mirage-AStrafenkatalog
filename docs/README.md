@@ -30,4 +30,4 @@ GTA5 RP Server Mirage (DE #1). Website: `index.html` (GitHub Pages). Einzige Dat
 
 ## Kopier-Format
 
-`/jail ID 120 §1.7 Revenge Killing (RK) | <Forum-Link>`. Vorlagen + Wiederholungs-Faktor stehen oben im `<script>` von `index.html` (`TPL`, `REPEAT`).
+`/jail ID 120 §1.7 Revenge Killing (RK)`. Vorlagen + Wiederholungs-Faktor stehen oben im `<script>` von `index.html` (`TPL`, `REPEAT`).
