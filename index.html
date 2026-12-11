@@ -20,11 +20,8 @@
   input, select { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:8px 10px; font:inherit; }
   #q { flex:1; min-width:220px; font-size:16px; }
   #pid { width:110px; }
-  .layout { max-width:1700px; margin:0 auto; padding:16px; display:grid; grid-template-columns:230px minmax(0,1fr) 330px; gap:20px; align-items:start; }
-  .layout > main { grid-column:2; grid-row:1; }
-  #left { grid-column:1; grid-row:1; }
-  #right { grid-column:3; grid-row:1; }
-  @media (max-width:1300px) { .layout { grid-template-columns:minmax(0,1fr) 300px; } .layout > main { grid-column:1; } #right { grid-column:2; } #left { grid-column:2; grid-row:2; position:static; } }
+  .layout { max-width:1440px; margin:0 auto; padding:16px; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:20px; align-items:start; }
+  @media (max-width:1100px) { .layout { grid-template-columns:1fr; } }
   .chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
   .chip { background:var(--card); color:var(--mut); border:1px solid var(--line); border-radius:20px; padding:5px 12px; font-weight:600; font-size:13px; }
   .chip:hover { color:var(--txt); border-color:var(--acc); }
@@ -34,26 +31,8 @@
   aside h3 button { background:none; color:var(--mut); font-size:12px; padding:0; font-weight:600; }
   .pidbox { display:flex; align-items:center; gap:6px; color:var(--mut); font-size:12px; }
   .pidbox label { display:flex; align-items:center; gap:4px; cursor:pointer; white-space:nowrap; }
-  .pick { margin-left:8px; background:#0f2233; color:var(--acc); border:1px solid #16324a; padding:3px 10px; font-size:12px; }
-  .pick:hover { background:var(--acc); color:#06121c; }
   .grp { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--acc); margin:8px 0 2px; padding-left:2px; }
   .grp:first-child { margin-top:0; }
-  .hint { color:var(--mut); font-size:13px; }
-  .pick.on { background:var(--acc); color:#06121c; border-color:var(--acc); }
-  .mi { background:#0c0d0e; border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px; font-size:13px; }
-  .mi .top { display:flex; align-items:center; gap:6px; margin-bottom:6px; }
-  .mi .top b { color:var(--acc); }
-  .mi .top span { flex:1; font-weight:600; }
-  .mi .x { background:none; color:var(--mut); padding:0 4px; font-size:14px; }
-  .mi .x:hover { color:#ff7b7b; }
-  .mi .sel { display:grid; grid-template-columns:1fr 90px; gap:6px; }
-  .mi select { width:100%; padding:5px 8px; font-size:13px; }
-  .total { margin-top:12px; }
-  .total .lab { font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--mut); font-weight:700; }
-  .total .row { padding:8px; margin-top:6px; border-color:#16324a; background:#0f1a24; }
-  .total code { font-size:12px; color:var(--txt); }
-  #left { padding:10px; }
-  #left h3 { font-size:13px; }
   .hist { border-top:1px solid var(--line); padding:6px 0; display:flex; gap:6px; align-items:center; }
   .hist code { flex:1; font:11px/1.35 ui-monospace, Consolas, monospace; color:#c9ccd1; word-break:break-all; }
   .hist time { display:block; color:var(--mut); font:10px system-ui; margin-top:2px; }
@@ -114,7 +93,7 @@
   td:nth-child(2) { color:var(--mut); }
   td:last-child { width:1%; }
   .empty { color:var(--mut); padding:20px 0; }
-  footer { max-width:1700px; margin:0 auto; padding:16px; color:var(--mut); font-size:13px; border-top:1px solid var(--line); }
+  footer { max-width:1440px; margin:0 auto; padding:16px; color:var(--mut); font-size:13px; border-top:1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -135,8 +114,7 @@
   </div>
   <div id="page-befehle" class="page" hidden><div id="cmds"></div></div>
 </main>
-<aside id="left"><h3>Zuletzt kopiert <button id="histclear" title="Verlauf leeren">leeren</button></h3><div id="hist"></div></aside>
-<aside id="right"><div id="multi"></div></aside>
+<aside><h3>Zuletzt kopiert <button id="histclear" title="Verlauf leeren">leeren</button></h3><div id="hist"></div></aside>
 </div>
 <footer>Quelle: Mirage-Forum · Stand 11.12.2026. Bei Abweichungen gilt immer die aktuelle Forumsregel.</footer>
 <!-- ?v= bei jeder Änderung an data.js hochzählen, sonst lädt der Browser die alte Version -->
@@ -235,7 +213,7 @@ function render() {
   const hits = ALL.map((r, i) => ({ r, i, s: score(r) + (phrase && flat(norm(r.t)).includes(phrase) ? 3 : 0) })).filter(h => h.s >= 0 && (!cat || h.r.th.key === cat)).sort((a, b) => b.s - a.s);
   $("#list").innerHTML = hits.length ? hits.map(({ r, i }) => `
     <div class="rule">
-      <div class="head"><span class="par">${/^\d/.test(r.n) ? "§" : ""}${esc(r.n)}</span><span class="t">${hl(r.t)}</span>${r.a.length ? `<button class="pick${picks.some(p => p.i === i) ? " on" : ""}" data-pick="${i}" title="Für mehrere Verstöße zusammenrechnen">+ Mehrfach</button>` : ""}
+      <div class="head"><span class="par">${/^\d/.test(r.n) ? "§" : ""}${esc(r.n)}</span><span class="t">${hl(r.t)}</span>
         <span class="src"><a href="${r.th.url}" target="_blank" rel="noopener">${esc(r.th.name)}</a></span></div>
       ${Array.isArray(r.d) ? `<ul class="d ${r.c || ""}">${r.d.map(x => `<li>${hl(x)}</li>`).join("")}</ul>` : `<div class="d">${hl(r.d)}</div>`}
       ${r.p ? `<div class="p">Strafe: <b>${hl(r.p)}</b></div>` : ""}
@@ -259,39 +237,6 @@ document.addEventListener("click", e => {
     renderHist();
   }
 });
-// Mehrere Verstöße: gewählte Regeln zusammenrechnen.
-// shortcut: Summe pro Strafart ist eigene Annahme (Forum §7.2: Ermessen). Perma schlägt alles.
-let picks = [];
-function opts(r) {
-  return r.a.map(a => { const [act, group] = a.split("@"), [type, range] = act.split(":"); return { type, group, base: range ? +range.split("-")[0] : 0 }; });
-}
-function renderMulti() {
-  const box = $("#multi");
-  if (!picks.length) { box.innerHTML = `<h3>Mehrere Verstöße</h3><div class="hint">Klicke bei Regeln auf <b style="color:var(--acc)">+ Mehrfach</b>, um mehrere Verstöße zu einer Strafe zusammenzurechnen.</div>`; return; }
-  const items = picks.map(p => { const r = ALL[p.i], o = opts(r)[p.a]; return { r, p, type: o.type, n: Math.round(o.base * REPEAT[p.v]), g: grund(r, p.v) }; });
-  const list = items.map(({ r, p }, k) => `<div class="mi"><div class="top"><b>§${esc(r.n)}</b><span>${esc(r.t)}</span><button class="x" data-unpick="${k}" title="Entfernen">✕</button></div>
-    <div class="sel"><select data-k="${k}" data-f="a">${opts(r).map((o, j) => `<option value="${j}"${j === p.a ? " selected" : ""}>${o.group ? o.group + ": " : ""}${TPL[o.type].label}${o.base ? " " + o.base + " " + TPL[o.type].unit : ""}</option>`).join("")}</select>
-    <select data-k="${k}" data-f="v">${[1, 2, 3].map(v => `<option value="${v}"${v === p.v ? " selected" : ""}>${v}. Mal</option>`).join("")}</select></div></div>`).join("");
-  const perm = items.filter(x => x.type === "perm");
-  const groups = perm.length ? { perm } : items.reduce((m, x) => ((m[x.type] ||= []).push(x), m), {});
-  const total = Object.entries(groups).map(([type, xs]) => {
-    const n = xs.reduce((s, x) => s + x.n, 0) || "", g = xs.map(x => x.g).join(" + ");
-    const cmd = fill(TPL[type].cmd, n, g), undo = UNDO[type] ? fill(UNDO[type], "", xs.map(x => `§${x.r.n} ${x.r.t}`).join(" + ")) : "";
-    return `<div class="row"><code>${esc(cmd)}</code>${copyBtn(cmd, undo)}</div>`;
-  }).join("");
-  box.innerHTML = `<h3>Mehrere Verstöße <button id="multiclear">leeren</button></h3>${list}<div class="total"><span class="lab">Gesamt · ${items.length} Verstöße</span>${total}</div>`;
-}
-document.addEventListener("click", e => {
-  const t = e.target;
-  if (t.dataset.pick !== undefined) {
-    const i = +t.dataset.pick, k = picks.findIndex(p => p.i === i);
-    k < 0 ? picks.push({ i, a: 0, v: 1 }) : picks.splice(k, 1);
-    t.classList.toggle("on", k < 0); renderMulti();
-  } else if (t.dataset.unpick !== undefined) { picks.splice(+t.dataset.unpick, 1); render(); renderMulti(); }
-  else if (t.id === "multiclear") { picks = []; render(); renderMulti(); }
-});
-$("#multi").addEventListener("change", e => { const s = e.target; picks[+s.dataset.k][s.dataset.f] = +s.value; renderMulti(); });
-
 // Spieler-ID merken (localStorage, abschaltbar).
 $("#pidkeep").checked = localStorage.getItem("mirage-pidkeep") === "1";
 if ($("#pidkeep").checked) $("#pid").value = localStorage.getItem("mirage-pid") || "";
@@ -324,7 +269,7 @@ $("#cmds").innerHTML = MIRAGE.levels.map(l => `<h2>${esc(l.name)} · ${l.command
   l.commands.map(c => `<tr><td>${c.c}</td><td>${esc(c.d)}</td><td>${copyBtn(c.c)}</td></tr>`).join("") + "</table>").join("");
 
 $("#q").addEventListener("input", render);
-$("#pid").addEventListener("input", () => { savePid(); render(); renderReplies(); renderMulti(); });
+$("#pid").addEventListener("input", () => { savePid(); render(); renderReplies(); });
 function page() {
   const p = location.hash.slice(1) || "strafen";
   document.querySelectorAll(".page").forEach(el => el.hidden = el.id !== "page-" + p);
@@ -335,7 +280,6 @@ function page() {
 addEventListener("hashchange", page);
 page();
 render();
-renderMulti();
 </script>
 </body>
 </html>

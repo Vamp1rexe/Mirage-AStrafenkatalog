@@ -19,3 +19,4 @@ up: "[[README]]"
 - 2026-12-11: Rechner "Mehrere Verstöße" (Seitenleiste, Summe pro Strafart), Spieler-ID merken (abschaltbar, localStorage).
 - 2026-12-11: Layout 3 Spalten: links "Zuletzt kopiert" (klein), rechts "Mehrere Verstöße" übersichtlicher.
 - 2026-12-11: Zwischenüberschriften bei mehreren Strafarten; Twinking: Hauptaccount zuerst, dann zusätzliche Konten.
+- 2026-12-11: Mehrfach-Rechner wieder entfernt (Summe falsch, höchste Strafe zählt). Verlauf zurück nach rechts.
