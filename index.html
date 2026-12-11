@@ -37,6 +37,10 @@
   .card li:first-child { border-top:0; }
   .card ul { margin:0; padding:0; }
   .card small { color:var(--mut); white-space:nowrap; }
+  .reply { flex:1; }
+  .ans { background:#0f2233; color:var(--acc); border:1px solid #16324a; padding:5px 10px; font:600 12px ui-monospace, Consolas, monospace; }
+  .ans:hover { background:var(--acc); color:#06121c; }
+  .ans.done { background:var(--ok); color:#111; border-color:var(--ok); }
   #gzq { width:100%; font-size:16px; margin:10px 0; }
   .gzres { padding:10px 14px; border-radius:8px; margin-bottom:10px; font-weight:600; }
   .gzres.yes { background:#10261a; color:var(--ok); border:1px solid #1d4a31; }
@@ -103,7 +107,7 @@
 </div>
 <footer>Quelle: Mirage-Forum · Stand 11.12.2026. Bei Abweichungen gilt immer die aktuelle Forumsregel.</footer>
 <!-- ?v= bei jeder Änderung an data.js hochzählen, sonst lädt der Browser die alte Version -->
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script>
 // Befehls-Vorlagen. {id} = Spieler-ID, {n} = Minuten/Tage, {g} = Grund.
 // shortcut: ban/perm/warn sind nicht in der Stufe-1-Liste, Syntax ungeprüft. Anpassen, sobald bekannt.
@@ -219,7 +223,7 @@ renderHist();
 
 // Ticket-Antworten
 function renderReplies() {
-  $("#replies").innerHTML = MIRAGE.replies.map(t => { const c = `/ans ${pid()} ${t}`; return `<div class="row"><code>${esc(c)}</code>${copyBtn(c)}</div>`; }).join("");
+  $("#replies").innerHTML = MIRAGE.replies.map(t => `<div class="row"><span class="reply">${esc(t)}</span><button class="ans" title="${esc(`/ans ${pid()} ${t}`)}" data-cmd="${esc(`/ans ${pid()} ${t}`)}">/ans</button>${copyBtn(t)}</div>`).join("");
 }
 renderReplies();
 

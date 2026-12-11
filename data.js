@@ -288,19 +288,22 @@ window.MIRAGE = {
       { c: "/unre", d: "Beobachten beenden" }
     ]}
   ],
-  // Ticket-Antworten: werden als "/ans <ID> <Text>" kopiert.
+  // Ticket-Antworten: Kopier-Symbol = nur Text, Button /ans = "/ans <ID> <Text>".
   replies: [
-    "Hallo, ich schaue mir dein Anliegen an und komme gleich vorbei.",
-    "Ich bin gleich bei dir, bitte bleib vor Ort.",
-    "Ich bearbeite gerade ein anderes Ticket, du bist als Nächstes dran.",
-    "Bitte beschreibe dein Anliegen genauer: Wer, was, wo?",
-    "Bitte reiche eine POV als Beweis ein (YouTube/Streamable). Ohne Beweis kann ich leider nichts machen.",
-    "Ich konnte keinen Regelverstoß feststellen.",
-    "Das ist eine IC-Situation, bitte spielt sie im RP aus.",
-    "Für dieses Anliegen erstelle bitte einen Beitrag im Forum.",
-    "Gegen eine Strafe kannst du im Forum Einspruch einlegen.",
-    "Bei technischen Problemen wende dich bitte an die Technical Section im Forum.",
-    "Dein Anliegen ist erledigt, ich schließe das Ticket. Schönen Tag noch!"
+    "Ich schau mal vorbei.",
+    "Ich schau mich mal um.",
+    "Moment, bin gleich bei dir.",
+    "Bin unterwegs, bleib kurz da wo du bist.",
+    "Bin noch an einem anderen Ticket, du bist als Nächstes dran.",
+    "Danke für die Meldung, ich kümmer mich drum.",
+    "Was genau ist passiert? Wer, wo, wann?",
+    "Hast du eine POV davon? Lad sie bitte auf YouTube oder Streamable hoch.",
+    "Hab's mir angeschaut, da liegt kein Regelverstoß vor.",
+    "Das ist IC, spielt das bitte im RP aus.",
+    "Dafür mach bitte einen Beitrag im Forum.",
+    "Wenn du mit der Strafe nicht einverstanden bist, kannst du im Forum Einspruch einlegen.",
+    "Technische Probleme bitte in der Technical Section im Forum melden.",
+    "Ist erledigt, ich mach das Ticket zu. Viel Spaß noch!"
   ],
   // Spickzettel Zeiten & Limits. [Text, Quelle]
   infos: [
