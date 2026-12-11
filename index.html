@@ -15,7 +15,32 @@
   input, select { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:8px 10px; font:inherit; }
   #q { flex:1; min-width:220px; font-size:16px; }
   #pid { width:110px; }
-  main { max-width:1100px; margin:0 auto; padding:16px; }
+  .layout { max-width:1440px; margin:0 auto; padding:16px; display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:20px; align-items:start; }
+  @media (max-width:1100px) { .layout { grid-template-columns:1fr; } }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  .chip { background:var(--card); color:var(--mut); border:1px solid var(--line); border-radius:20px; padding:5px 12px; font-weight:600; font-size:13px; }
+  .chip:hover { color:var(--txt); border-color:var(--acc); }
+  .chip.on { background:var(--acc); color:#06121c; border-color:var(--acc); }
+  aside { position:sticky; top:76px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; max-height:calc(100vh - 96px); overflow:auto; }
+  aside h3 { margin:0 0 10px; font-size:14px; color:var(--acc); display:flex; justify-content:space-between; align-items:center; }
+  aside h3 button { background:none; color:var(--mut); font-size:12px; padding:0; font-weight:600; }
+  .hist { border-top:1px solid var(--line); padding:8px 0; display:flex; gap:8px; align-items:center; }
+  .hist code { flex:1; font:12px/1.4 ui-monospace, Consolas, monospace; color:#c9ccd1; word-break:break-all; }
+  .hist time { display:block; color:var(--mut); font:11px system-ui; }
+  .undo { background:#2a1416; color:#ff7b7b; border:1px solid #4a2226; padding:4px 8px; font-size:12px; }
+  .undo:hover { background:#ff5a5a; color:#111; }
+  .undo.done { background:var(--ok); color:#111; border-color:var(--ok); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(420px, 1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .card h2 { margin:0; border:0; border-bottom:2px solid #16324a; border-radius:0; }
+  .card li { list-style:none; padding:8px 14px; border-top:1px solid var(--line); display:flex; gap:12px; justify-content:space-between; }
+  .card li:first-child { border-top:0; }
+  .card ul { margin:0; padding:0; }
+  .card small { color:var(--mut); white-space:nowrap; }
+  #gzq { width:100%; font-size:16px; margin:10px 0; }
+  .gzres { padding:10px 14px; border-radius:8px; margin-bottom:10px; font-weight:600; }
+  .gzres.yes { background:#10261a; color:var(--ok); border:1px solid #1d4a31; }
+  .gzres.no { background:#2a1416; color:#ff7b7b; border:1px solid #4a2226; }
   .rule { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:10px; }
   .head { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
   .par { color:var(--acc); font-weight:800; }
@@ -53,7 +78,7 @@
   td:nth-child(2) { color:var(--mut); }
   td:last-child { width:1%; }
   .empty { color:var(--mut); padding:20px 0; }
-  footer { max-width:1100px; margin:0 auto; padding:16px; color:var(--mut); font-size:13px; border-top:1px solid var(--line); }
+  footer { max-width:1440px; margin:0 auto; padding:16px; color:var(--mut); font-size:13px; border-top:1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -61,15 +86,24 @@
   <h1>Mirage <span>Strafenkatalog</span></h1>
   <input id="q" type="search" placeholder="Suchen: fail rp, car ramming, rk, dm, greenzone, §1.7 ..." autofocus>
   <input id="pid" placeholder="Spieler-ID">
-  <nav><a href="#">Strafen</a><a href="#befehle">Befehle</a></nav>
+  <nav><a href="#">Strafen</a><a href="#tickets">Tickets</a><a href="#infos">Infos</a><a href="#befehle">Befehle</a></nav>
 </div></header>
+<div class="layout">
 <main>
-  <div id="page-strafen"><div id="list"></div></div>
-  <div id="page-befehle" hidden><div id="cmds"></div></div>
+  <div id="page-strafen" class="page"><div class="chips" id="chips"></div><div id="list"></div></div>
+  <div id="page-tickets" class="page" hidden><h2>Ticket-Antworten</h2><div class="rule acts" id="replies"></div></div>
+  <div id="page-infos" class="page" hidden>
+    <h2>Greenzone-Check</h2>
+    <div class="rule"><input id="gzq" type="search" placeholder="Ort eingeben, z.B. Casino, Tankstelle, Würfelpark ..."><div id="gzout"></div></div>
+    <div class="grid" id="infos" style="margin-top:20px"></div>
+  </div>
+  <div id="page-befehle" class="page" hidden><div id="cmds"></div></div>
 </main>
+<aside><h3>Zuletzt kopiert <button id="histclear" title="Verlauf leeren">leeren</button></h3><div id="hist"></div></aside>
+</div>
 <footer>Quelle: Mirage-Forum · Stand 11.12.2026. Bei Abweichungen gilt immer die aktuelle Forumsregel.</footer>
 <!-- ?v= bei jeder Änderung an data.js hochzählen, sonst lädt der Browser die alte Version -->
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script>
 // Befehls-Vorlagen. {id} = Spieler-ID, {n} = Minuten/Tage, {g} = Grund.
 // shortcut: ban/perm/warn sind nicht in der Stufe-1-Liste, Syntax ungeprüft. Anpassen, sobald bekannt.
@@ -80,6 +114,15 @@ const TPL = {
   warn:  { label: "Warn",       cmd: "/warn {id} {g}" },
   kick:  { label: "Kick",       cmd: "/kick {id} {g}" },
   rmute: { label: "Ticket-Mute", unit: "Min", cmd: "/rmute {id} {n} {g}" }
+};
+// Rückgängig-Befehle für die Seitenleiste. {id} = Spieler-ID, {g} = ursprünglicher Grund. Kick hat keins.
+// shortcut: /unban und /unwarn sind geraten (nicht in Stufe 1/2). Anpassen, sobald bekannt.
+const UNDO = {
+  jail:  "/unjail {id} Korrektur: {g}",
+  rmute: "/runmute {id} Korrektur: {g}",
+  ban:   "/unban {id} Korrektur: {g}",
+  perm:  "/unban {id} Korrektur: {g}",
+  warn:  "/unwarn {id} Korrektur: {g}"
 };
 // Faktor pro Wiederholung (§7.2: härtere Strafe im Ermessen). 120 Min -> 2. Mal 300 Min.
 const REPEAT = { 1: 1, 2: 2.5, 3: 5 };
@@ -93,25 +136,28 @@ const ALL = MIRAGE.threads.flatMap(th => th.rules.map(r => ({ ...r, th,
 
 const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>';
-const copyBtn = text => `<button class="ico" title="Kopieren" data-cmd="${esc(text)}">${ICON}</button>`;
+const copyBtn = (text, undo) => `<button class="ico" title="Kopieren" data-cmd="${esc(text)}"${undo !== undefined ? ` data-undo="${esc(undo)}"` : ""}>${ICON}</button>`;
 
 function copy(text, btn) {
-  const ok = () => { btn.innerHTML = CHECK; btn.classList.add("done");
-    setTimeout(() => { btn.innerHTML = ICON; btn.classList.remove("done"); }, 1200); };
+  const old = btn.innerHTML;
+  const ok = () => { btn.innerHTML = btn.classList.contains("ico") ? CHECK : "kopiert"; btn.classList.add("done");
+    setTimeout(() => { btn.innerHTML = old; btn.classList.remove("done"); }, 1200); };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok);
   else { const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); ok(); }
 }
 
+const pid = () => $("#pid").value.trim() || "ID";
 function build(rule, act, n, rep) {
   const g = `§${rule.n} ${rule.t}${rep > 1 ? ` (${rep}. Vergehen)` : ""}`;
-  return TPL[act].cmd.replace("{id}", $("#pid").value.trim() || "ID").replace("{n}", n).replace("{g}", g);
+  return TPL[act].cmd.replace("{id}", pid()).replace("{n}", n).replace("{g}", g);
 }
+const undoOf = (rule, act) => UNDO[act] ? UNDO[act].replace("{id}", pid()).replace("{g}", `§${rule.n} ${rule.t}`) : "";
 
 // Eine Zeile pro Strafe: Label, fertiger Befehl, Kopier-Symbol. Mit Dauer: Zeilen für 1./2./3. Vergehen.
 function actHtml(r, a) {
   const [type, range] = a.split(":");
   const tpl = TPL[type];
-  const row = (lbl, cmd) => `<div class="row"><span class="lbl">${lbl}</span><code>${esc(cmd)}</code>${copyBtn(cmd)}</div>`;
+  const row = (lbl, cmd) => `<div class="row"><span class="lbl">${lbl}</span><code>${esc(cmd)}</code>${copyBtn(cmd, undoOf(r, type))}</div>`;
   if (!range) return row(tpl.label, build(r, type, "", 1));
   const min = +range.split("-")[0];
   return [1, 2, 3].map(v => {
@@ -119,6 +165,16 @@ function actHtml(r, a) {
     return row(`${tpl.label} · ${v}. Mal · ${n} ${tpl.unit}`, build(r, type, n, v));
   }).join("");
 }
+
+let cat = "";
+$("#chips").innerHTML = [["", "Alle"], ...MIRAGE.threads.map(t => [t.key, t.name])]
+  .map(([k, n]) => `<button class="chip${k ? "" : " on"}" data-cat="${k}">${esc(n)}</button>`).join("");
+$("#chips").addEventListener("click", e => {
+  if (e.target.dataset.cat === undefined) return;
+  cat = e.target.dataset.cat;
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === e.target));
+  render();
+});
 
 function render() {
   const words = norm($("#q").value).split(/\s+/).filter(Boolean);
@@ -131,7 +187,7 @@ function render() {
     return r.hay.includes(w) || flat(r.hay).includes(flat(w)) ? s + 1 : -1e9;
   }, 0);
   const phrase = flat(words.join(""));
-  const hits = ALL.map((r, i) => ({ r, i, s: score(r) + (phrase && flat(norm(r.t)).includes(phrase) ? 3 : 0) })).filter(h => h.s >= 0).sort((a, b) => b.s - a.s);
+  const hits = ALL.map((r, i) => ({ r, i, s: score(r) + (phrase && flat(norm(r.t)).includes(phrase) ? 3 : 0) })).filter(h => h.s >= 0 && (!cat || h.r.th.key === cat)).sort((a, b) => b.s - a.s);
   $("#list").innerHTML = hits.length ? hits.map(({ r, i }) => `
     <div class="rule">
       <div class="head"><span class="par">${/^\d/.test(r.n) ? "§" : ""}${esc(r.n)}</span><span class="t">${esc(r.t)}</span>
@@ -142,18 +198,54 @@ function render() {
     </div>`).join("") : `<div class="empty">Nichts gefunden.</div>`;
 }
 
-document.addEventListener("click", e => { const b = e.target.closest("[data-cmd]"); if (b) copy(b.dataset.cmd, b); });
+// Verlauf: letzte 10 kopierte Strafen, nur im eigenen Browser (localStorage).
+let hist = JSON.parse(localStorage.getItem("mirage-hist") || "[]");
+function renderHist() {
+  localStorage.setItem("mirage-hist", JSON.stringify(hist));
+  $("#hist").innerHTML = hist.length ? hist.map(h => `<div class="hist"><code>${esc(h.cmd)}<time>${h.t}</time></code>${h.undo ? `<button class="undo" title="${esc(h.undo)}" data-cmd="${esc(h.undo)}">undo</button>` : ""}</div>`).join("")
+    : `<div class="empty" style="padding:0">Noch nichts kopiert.</div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-cmd]");
+  if (!b) return;
+  copy(b.dataset.cmd, b);
+  if (b.dataset.undo !== undefined) {
+    hist = [{ cmd: b.dataset.cmd, undo: b.dataset.undo, t: new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) }, ...hist].slice(0, 10);
+    renderHist();
+  }
+});
+$("#histclear").addEventListener("click", () => { hist = []; renderHist(); });
+renderHist();
+
+// Ticket-Antworten
+function renderReplies() {
+  $("#replies").innerHTML = MIRAGE.replies.map(t => { const c = `/ans ${pid()} ${t}`; return `<div class="row"><code>${esc(c)}</code>${copyBtn(c)}</div>`; }).join("");
+}
+renderReplies();
+
+// Infos + Greenzone-Check
+$("#infos").innerHTML = MIRAGE.infos.map(c => `<div class="card"><h2>${esc(c.name)}</h2><ul>${c.items.map(([t, s]) => `<li><span>${esc(t)}</span><small>${esc(s)}</small></li>`).join("")}</ul></div>`).join("");
+const GZ = Object.entries(MIRAGE.greenzones).flatMap(([k, v]) => v.map(n => ({ n, k })));
+$("#gzq").addEventListener("input", () => {
+  const q = norm($("#gzq").value.trim());
+  if (!q) { $("#gzout").innerHTML = ""; return; }
+  const hit = GZ.filter(g => norm(g.n).includes(q) || q.includes(norm(g.n)));
+  $("#gzout").innerHTML = hit.length
+    ? hit.map(g => `<div class="gzres yes">Ja, Greenzone: ${esc(g.n)} <small>(${esc(g.k)})</small></div>`).join("")
+    : `<div class="gzres no">Nicht in der Greenzone-Liste: keine Greenzone</div>`;
+});
 
 $("#cmds").innerHTML = MIRAGE.levels.map(l => `<h2>${esc(l.name)} · ${l.commands.length} Befehle</h2><table>` +
   l.commands.map(c => `<tr><td>${c.c}</td><td>${esc(c.d)}</td><td>${copyBtn(c.c)}</td></tr>`).join("") + "</table>").join("");
 
 $("#q").addEventListener("input", render);
-$("#pid").addEventListener("input", render);
+$("#pid").addEventListener("input", () => { render(); renderReplies(); });
 function page() {
-  const cmd = location.hash === "#befehle";
-  $("#page-strafen").hidden = cmd; $("#page-befehle").hidden = !cmd;
-  $("#q").hidden = $("#pid").hidden = cmd;
-  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", (a.getAttribute("href") === "#befehle") === cmd));
+  const p = location.hash.slice(1) || "strafen";
+  document.querySelectorAll(".page").forEach(el => el.hidden = el.id !== "page-" + p);
+  $("#q").hidden = p !== "strafen";
+  $("#pid").hidden = p !== "strafen" && p !== "tickets";
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", (a.getAttribute("href").slice(1) || "strafen") === p));
 }
 addEventListener("hashchange", page);
 page();

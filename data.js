@@ -2,7 +2,16 @@
 // Felder: n = Paragraph, t = Kurzname (geht in den Grund), d = Regeltext, p = Strafe laut Forum,
 // a = kopierbare Aktionen ("jail:120", "jail:120-180", "ban:7", "ban:1-30", "perm", "warn", "kick", "rmute:30-60"),
 // k = extra Suchbegriffe. d als Array = Aufzählung, c = "no"/"ok" färbt die Punkte rot/grün.
+// Greenzonen nach Kategorie (Greenzone-Regeln, thread/243). Wird unten in die Regel "Liste" und in den Greenzone-Check übernommen.
+const GREENZONES = {
+  "Regierungsbehörden": ["Zentralkrankenhaus", "Regierung", "FIB", "LSPD", "SAHP"],
+  "Anfangsjobs (Startpunkt + ausführende Personen)": ["Trucker", "Elektriker", "Sägewerk", "Farm", "Busfahrer", "Taxifahrer"],
+  "Unternehmen": ["Autohäuser", "Motorradhändler", "Bootsverkäufer", "Lufttransport-Verkäufer", "Tankstellen", "24/7 Shops", "Bekleidungsgeschäfte", "Juwelier", "Parkplätze", "Baustellen", "Bar", "Schwarzmarkt"],
+  "Sonstiges": ["Lifeinvader", "LS Airport", "Licensing Center", "Markt", "Casino", "Gefängnis", "Post", "Automesse", "Waffenmontage", "Strandgymnastik", "Innenräume von Geschäften", "Bank", "Geldautomat", "Angelpier", "Wohnanlagen", "Gekennzeichneter Teil des Würfelparks"]
+};
+
 window.MIRAGE = {
+  greenzones: GREENZONES,
   threads: [
     { key: "allg", name: "Allgemeine Regeln", url: "https://www.gta5mirage.com/forum/de-server-1/thread/245", rules: [
       { n: "1.1", t: "Account geteilt/verkauft", d: "Der erstellte Account ist Eigentum des Erstellers. Der Account darf nicht geteilt oder verkauft werden.", p: "Permanenter Bann", a: ["perm"], k: "account sharing" },
@@ -73,7 +82,7 @@ window.MIRAGE = {
       { n: "1.3", t: "Flucht in Greenzone", d: "Es ist verboten, eine RP-Situation zu verlassen, indem man in eine Greenzone flüchtet.", p: "Warn", a: ["warn"], k: "gz" },
       { n: "1.4", t: "Sexuelles in Greenzone", d: "Jegliche sexuelle Aktion verbal sowie nonverbal ist verboten sowie auch Emotes, welche sexuell sein könnten, wie beispielsweise Twerken.", p: "Bann 60 Tage - Permanent", a: ["ban:60", "perm"], k: "gz twerk" },
       { n: "1.5", t: "Greenzone-Abuse", d: "Das absichtliche Provozieren oder Anlocken von Spielern in oder an den Rand einer Greenzone, um sich einen unfairen Vorteil zu verschaffen (Greenzone-Abuse), ist verboten.", p: "Warn", a: ["warn"], k: "gz" },
-      { n: "Liste", t: "Liste aller Greenzonen", d: "Regierungsbehörden: Zentralkrankenhaus, Regierung, FIB, LSPD, SAHP. Startpunkt für Anfangsjobs sowie die ausführenden Personen: Trucker, Elektriker, Sägewerk, Farm, Busfahrer, Taxifahrer. Unternehmen: Autohäuser, Motorradhändler, Bootsverkäufer, Lufttransport-Verkäufer, Tankstellen, 24/7 Shops, Bekleidungsgeschäfte, Juwelier, Parkplätze, Baustellen, Bar, Schwarzmarkt. Sonstiges: Lifeinvader, LS Airport, Licensing Center, Markt, Casino, Gefängnis, Post, Automesse, Waffenmontage, Strandgymnastik, Innenräume von Geschäften, Bank, Geldautomat, Angelpier, Wohnanlagen, der gekennzeichnete Teil des Würfelparks.", p: "", a: [], k: "gz krankenhaus" }
+      { n: "Liste", t: "Liste aller Greenzonen", d: Object.entries(GREENZONES).map(([k, v]) => `${k}: ${v.join(", ")}`), p: "", a: [], k: "gz krankenhaus" }
     ]},
     { key: "ghetto", name: "Ghetto-Regeln", url: "https://www.gta5mirage.com/forum/de-server-1/thread/239", rules: [
       { n: "1.1", t: "Ghetto-Gebiete", d: "Die Ghetto-Gebiete sind farblich auf der Karte markiert, je nachdem zu welcher Gang sie gehören.", p: "", a: [] },
@@ -277,6 +286,62 @@ window.MIRAGE = {
       { c: "/unjail", d: "Spieler aus dem Knast entlassen (Admin-Jail + Warn-Jail): /unjail <account-id> <Grund>" },
       { c: "/unmute", d: "Spieler mit Grund entmuten" },
       { c: "/unre", d: "Beobachten beenden" }
+    ]}
+  ],
+  // Ticket-Antworten: werden als "/ans <ID> <Text>" kopiert.
+  replies: [
+    "Hallo, ich schaue mir dein Anliegen an und komme gleich vorbei.",
+    "Ich bin gleich bei dir, bitte bleib vor Ort.",
+    "Ich bearbeite gerade ein anderes Ticket, du bist als Nächstes dran.",
+    "Bitte beschreibe dein Anliegen genauer: Wer, was, wo?",
+    "Bitte reiche eine POV als Beweis ein (YouTube/Streamable). Ohne Beweis kann ich leider nichts machen.",
+    "Ich konnte keinen Regelverstoß feststellen.",
+    "Das ist eine IC-Situation, bitte spielt sie im RP aus.",
+    "Für dieses Anliegen erstelle bitte einen Beitrag im Forum.",
+    "Gegen eine Strafe kannst du im Forum Einspruch einlegen.",
+    "Bei technischen Problemen wende dich bitte an die Technical Section im Forum.",
+    "Dein Anliegen ist erledigt, ich schließe das Ticket. Schönen Tag noch!"
+  ],
+  // Spickzettel Zeiten & Limits. [Text, Quelle]
+  infos: [
+    { name: "Turf", items: [
+      ["Nur Mo, Mi, Fr, So · 16:00 - 23:05 Uhr", "Turf §2.3/2.4"],
+      ["4 Angriffe + 4 Verteidigungen pro Gang und Tag", "Turf §2.5"],
+      ["5 - 10 Teilnehmer, nur Gangmitglieder, nur mit Leader", "Turf §2.8-2.11"],
+      ["25 Min Pause für beide Gangs nach der Eroberung", "Turf §2.7"],
+      ["Immunität ab 10 Min vorher, ab 5 Min vorher OOC im HQ", "Turf §2.16/2.32"],
+      ["Verteidigung tritt spätestens 2 Min vor Ende bei", "Turf §2.27"],
+      ["Verboten: Weste, Dach, Gebäude, Drogen, Säfte, Heilen/Looten, Wiederbeleben, Auto, bemalte Waffen", "Turf §2.18-2.39"],
+      ["POV 48h aufheben, auf Anfrage in 24h liefern", "Turf §2.23/2.33"],
+      ["Kein Turf 20 Min vor bis 10 Min nach Fort-Zancudo-Überfall", "Turf §2.9"]
+    ]},
+    { name: "Events & Überfälle", items: [
+      ["10 Min vor bis 5 Min nach Event: kein Töten, Rauben, Kidnappen, keine Geiseln", "Event §1.2 · Ghetto §1.15"],
+      ["Waffenladen/24/7: max 30 Personen pro Seite", "Event §1.4"],
+      ["Max 3 Geiseln", "Event §1.11"],
+      ["Geiselpreis: Zivilist 50k · Beamte 100k · High Command 150k · Leader 200k (1 Forderung pro Geisel)", "Event §1.15"],
+      ["Verboten: MG, Sniper, Privatfahrzeuge, Fallschirm, Schießen von außen", "Event §1.6/1.10/1.16/1.21"],
+      ["POV 48h aufheben", "Event §1.7"]
+    ]},
+    { name: "Militärbasis & Ghetto", items: [
+      ["Militärbasis-Raub nur 12:00 - 22:00 Uhr", "Ghetto §1.9"],
+      ["Ankündigung 1 - 2 Std vorher durch Leader/Co-Leader", "Ghetto §1.13"],
+      ["2 Std Cooldown pro Überfall", "Ghetto §1.14"],
+      ["Raub (Zinken) nur im Ghetto oder außerhalb der Stadt", "Ghetto §1.8"],
+      ["Nach Verfolgung erst 5 Min später zurück ins HQ", "Ghetto §1.6"]
+    ]},
+    { name: "Staat", items: [
+      ["25 Min ab Handschellen bis Gefängnis (mit Anwalt länger)", "Legal §1.14"],
+      ["Razzien: max 7/Woche pro Privatperson, max 2/Woche pro Gang", "Legal §2.6"],
+      ["Max 5 Bad-Cops pro Orga, nur mit genehmigter Bio", "Legal §1.12"],
+      ["Ghetto-Patrouille 3x pro Woche, min. 8 Personen", "Legal §1.21"]
+    ]},
+    { name: "Spieler & Leader", items: [
+      ["Raub erst ab Visum 3", "Allg. §6.15"],
+      ["Geschenke/Überweisungen max 5.000.000$ pro Tag", "Allg. §1.7"],
+      ["Max 1 zusätzlicher Account (Twink), 1 Business pro Person", "Allg. §1.4/1.5"],
+      ["Leader: min 30 Tage im Amt, 20h/Woche online, globales Event alle 2 Wochen", "Leader §1.1/2.2/1.9"],
+      ["Co-Leader: Gang 3, Staat 2", "Leader §1.4/1.5"]
     ]}
   ]
 };
