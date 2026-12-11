@@ -3,12 +3,35 @@ tags: [mirage, befehle]
 up: "[[README]]"
 ---
 
-# Befehle Stufe 1
+# Admin-Befehle
 
 Generiert aus `data.js`.
 
+## Stufe 1 · Assistant Admin
+
 | Befehl | Funktion |
 |--------|----------|
+| `/ahome` | Zum Admin Home teleportieren |
+| `/alogin` | Admin Login/Logout |
+| `/ans` | Spieler antworten (Nachricht oben links im Chat): /ans <Account-ID> <Nachricht> |
+| `/apanel` | Admin Panel öffnen |
+| `/route` | Markiert einen Spieler auf der Map und setzt eine GPS-Route |
+| `/runmute` | Ticket-System-Mute aufheben: /runmute <account-id> <Grund> |
+| `/tickets` | Player Support im Admin Panel öffnen |
+| `/unrmute` | Ticket-System-Mute aufheben: /unrmute <account-id> <Grund> |
+
+## Stufe 2 · Junior Admin
+
+| Befehl | Funktion |
+|--------|----------|
+| `/admin` | Admin-Modus an/aus: transparent und Godmode |
+| `/ahud` | Admin HUD an/aus schalten |
+| `/allplayers` | Alle Spieler live als Blips auf der Karte anzeigen |
+| `/dim` | Aktuelle Dimension anzeigen |
+| `/freeze` | Spieler einfrieren |
+| `/gethere` | Spieler zu dir teleportieren |
+| `/goto` | Zu einem Spieler teleportieren |
+| `/gotowaypoint` | Teleportiert dich zu deinem gesetzten Wegpunkt |
 | `/heal` | Spieler heilen/wiederbeleben: /heal <Account-ID> |
 | `/jail` | Spieler jailen und Jail-Screen anzeigen |
 | `/kick` | Kick-Screen anzeigen und Spieler kicken |

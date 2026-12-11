@@ -1,10 +1,10 @@
-// Erzeugt docs/regeln/*.md und docs/befehle-stufe1.md aus data.js. Aufruf: node tools/build-docs.mjs
+// Erzeugt docs/regeln/*.md und docs/befehle.md aus data.js. Aufruf: node tools/build-docs.mjs
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import vm from "node:vm";
 
 const ctx = { window: {} };
 vm.runInNewContext(readFileSync("data.js", "utf8"), ctx);
-const { threads, commands } = ctx.window.MIRAGE;
+const { threads, levels } = ctx.window.MIRAGE;
 const cell = s => (s || "-").replace(/\|/g, "\\|");
 
 mkdirSync("docs/regeln", { recursive: true });
@@ -26,17 +26,15 @@ Quelle: ${th.url}
 ${rows}
 `);
 }
-writeFileSync("docs/befehle-stufe1.md", `---
+writeFileSync("docs/befehle.md", `---
 tags: [mirage, befehle]
 up: "[[README]]"
 ---
 
-# Befehle Stufe 1
+# Admin-Befehle
 
 Generiert aus \`data.js\`.
 
-| Befehl | Funktion |
-|--------|----------|
-${commands.map(c => `| \`${c.c}\` | ${cell(c.d)} |`).join("\n")}
+${levels.map(l => `## ${l.name}\n\n| Befehl | Funktion |\n|--------|----------|\n` + l.commands.map(c => `| \`${c.c}\` | ${cell(c.d)} |`).join("\n")).join("\n\n")}
 `);
-console.log(`${threads.length} Regel-Dateien, ${threads.reduce((s, t) => s + t.rules.length, 0)} Regeln, ${commands.length} Befehle`);
+console.log(`${threads.length} Regel-Dateien, ${threads.reduce((s, t) => s + t.rules.length, 0)} Regeln, ${levels.map(l => l.commands.length).join("+")} Befehle`);

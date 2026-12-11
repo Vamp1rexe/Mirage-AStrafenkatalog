@@ -237,26 +237,46 @@ window.MIRAGE = {
       { n: "Erlaubt", t: "Erlaubte Modifikationen", d: "Angepasste Minimap (Größe unverändert, keine Nummerierungen); individuelle HUD-Anpassungen; ReShade ohne Effekte, die die Sicht auf Spieler verbessern; FPS-Optimierungen ohne Entfernen/Verändern von Spielobjekten; All Day / All Night; Custom Sky; einheitliche Hiteffekte; legale Redux-Modifikationen; Roads (veränderte Straßentexturen); Farbveränderungen von Bäumen oder Laternen; Custom Crosshair; Grafikmodifikationen ohne unfairen Spielvorteil.", p: "", a: [], k: "mod reshade redux crosshair" }
     ]}
   ],
-  // Befehle Stufe 1 (Screenshot vom Admin-Panel, 2026-12-11).
-  commands: [
-    { c: "/heal", d: "Spieler heilen/wiederbeleben: /heal <Account-ID>" },
-    { c: "/jail", d: "Spieler jailen und Jail-Screen anzeigen" },
-    { c: "/kick", d: "Kick-Screen anzeigen und Spieler kicken" },
-    { c: "/kill", d: "Spieler töten: /kill <Account-ID>" },
-    { c: "/mute", d: "Spieler muten und Mute-Screen anzeigen" },
-    { c: "/noclip", d: "NoClip an/aus: unsichtbar und frei bewegen" },
-    { c: "/pos", d: "Eigene Koordinaten + Heading automatisch in die Zwischenablage kopieren" },
-    { c: "/re", d: "Spieler beobachten (Spectate): /re <account-id>" },
-    { c: "/rmute", d: "Spieler vom Ticket-System muten" },
-    { c: "/setarmor", d: "Weste setzen: /setarmor <Account-ID> <0-100>" },
-    { c: "/setdim", d: "Eigene Dimension setzen: /setdim <dimensionszahl>" },
-    { c: "/sethp", d: "HP eines Spielers setzen (1-100)" },
-    { c: "/slap", d: "Spieler slappen (im Auto: rauswerfen, zu Fuß: leicht hochfliegen): /slap <account-id>" },
-    { c: "/tp", d: "Zu Koordinaten teleportieren: /tp x y z [heading]" },
-    { c: "/tpgarage", d: "In ein Garagen-Interior teleportieren: /tpgarage <garage>" },
-    { c: "/unfreeze", d: "Spieler aus dem Freeze entlassen" },
-    { c: "/unjail", d: "Spieler aus dem Knast entlassen (Admin-Jail + Warn-Jail): /unjail <account-id> <Grund>" },
-    { c: "/unmute", d: "Spieler mit Grund entmuten" },
-    { c: "/unre", d: "Beobachten beenden" }
+  // Admin-Befehle aus dem Admin-Panel (Screenshots 2026-12-11).
+  levels: [
+    { name: "Stufe 1 · Assistant Admin", commands: [
+      { c: "/ahome", d: "Zum Admin Home teleportieren" },
+      { c: "/alogin", d: "Admin Login/Logout" },
+      { c: "/ans", d: "Spieler antworten (Nachricht oben links im Chat): /ans <Account-ID> <Nachricht>" },
+      { c: "/apanel", d: "Admin Panel öffnen" },
+      { c: "/route", d: "Markiert einen Spieler auf der Map und setzt eine GPS-Route" },
+      { c: "/runmute", d: "Ticket-System-Mute aufheben: /runmute <account-id> <Grund>" },
+      { c: "/tickets", d: "Player Support im Admin Panel öffnen" },
+      { c: "/unrmute", d: "Ticket-System-Mute aufheben: /unrmute <account-id> <Grund>" }
+    ]},
+    { name: "Stufe 2 · Junior Admin", commands: [
+      { c: "/admin", d: "Admin-Modus an/aus: transparent und Godmode" },
+      { c: "/ahud", d: "Admin HUD an/aus schalten" },
+      { c: "/allplayers", d: "Alle Spieler live als Blips auf der Karte anzeigen" },
+      { c: "/dim", d: "Aktuelle Dimension anzeigen" },
+      { c: "/freeze", d: "Spieler einfrieren" },
+      { c: "/gethere", d: "Spieler zu dir teleportieren" },
+      { c: "/goto", d: "Zu einem Spieler teleportieren" },
+      { c: "/gotowaypoint", d: "Teleportiert dich zu deinem gesetzten Wegpunkt" },
+      { c: "/heal", d: "Spieler heilen/wiederbeleben: /heal <Account-ID>" },
+      { c: "/jail", d: "Spieler jailen und Jail-Screen anzeigen" },
+      { c: "/kick", d: "Kick-Screen anzeigen und Spieler kicken" },
+      { c: "/kill", d: "Spieler töten: /kill <Account-ID>" },
+      { c: "/mute", d: "Spieler muten und Mute-Screen anzeigen" },
+      { c: "/noclip", d: "NoClip an/aus: unsichtbar und frei bewegen" },
+      { c: "/pos", d: "Eigene Koordinaten + Heading automatisch in die Zwischenablage kopieren" },
+      { c: "/re", d: "Spieler beobachten (Spectate): /re <account-id>" },
+      { c: "/rmute", d: "Spieler vom Ticket-System muten" },
+      { c: "/setarmor", d: "Weste setzen: /setarmor <Account-ID> <0-100>" },
+      { c: "/setdim", d: "Eigene Dimension setzen: /setdim <dimensionszahl>" },
+      { c: "/sethp", d: "HP eines Spielers setzen (1-100)" },
+      { c: "/slap", d: "Spieler slappen (im Auto: rauswerfen, zu Fuß: leicht hochfliegen): /slap <account-id>" },
+      { c: "/tp", d: "Zu Koordinaten teleportieren: /tp x y z [heading]" },
+      { c: "/tpgarage", d: "In ein Garagen-Interior teleportieren: /tpgarage <garage>" },
+      { c: "/unfreeze", d: "Spieler aus dem Freeze entlassen" },
+      { c: "/unjail", d: "Spieler aus dem Knast entlassen (Admin-Jail + Warn-Jail): /unjail <account-id> <Grund>" },
+      { c: "/unmute", d: "Spieler mit Grund entmuten" },
+      { c: "/unre", d: "Beobachten beenden" }
+    ]}
   ]
 };

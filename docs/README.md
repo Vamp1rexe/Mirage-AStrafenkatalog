@@ -18,7 +18,7 @@ GTA5 RP Server Mirage (DE #1). Website: `index.html` (GitHub Pages). Einzige Dat
 | Leader | [[regeln/leader]] |
 | Wahlen | [[regeln/wahl]] |
 | Mods erlaubt/verboten | [[regeln/mods]] |
-| Admin-Befehle Stufe 1 | [[befehle-stufe1]] |
+| Admin-Befehle Stufe 1 + 2 | [[befehle]] |
 | Änderungen | [[changelog]] |
 | Offene Punkte | [[todo]] |
 

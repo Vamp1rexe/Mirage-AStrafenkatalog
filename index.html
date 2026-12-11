@@ -26,10 +26,16 @@
   .p b { color:var(--txt); }
   .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
   .act { display:flex; align-items:center; gap:6px; background:#1d2027; border:1px solid var(--line); border-radius:6px; padding:4px 6px 4px 10px; }
-  .act input { width:72px; padding:4px 6px; }
+  .act small { color:var(--mut); }
+  nav { display:flex; gap:4px; }
+  nav a { color:var(--mut); text-decoration:none; padding:8px 12px; border-radius:6px; font-weight:600; }
+  nav a.on { color:#111; background:var(--acc); }
+  button.rep { background:#2a2e36; color:var(--txt); }
+  button.rep:hover { background:var(--acc); color:#111; }
   button { background:var(--acc); color:#111; border:0; border-radius:5px; padding:6px 12px; font-weight:700; cursor:pointer; }
   button.done { background:var(--ok); }
   h2 { font-size:16px; color:var(--acc); margin:28px 0 10px; }
+  h2:first-child { margin-top:0; }
   table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; }
   td { padding:8px 12px; border-top:1px solid var(--line); }
   td:first-child { font-weight:700; white-space:nowrap; }
@@ -44,16 +50,11 @@
   <h1>Mirage Strafenkatalog</h1>
   <input id="q" type="search" placeholder="Suchen: fail rp, car ramming, rk, dm, greenzone, §1.7 ..." autofocus>
   <input id="pid" placeholder="Spieler-ID">
-  <select id="rep" title="Wievieltes Vergehen?">
-    <option value="1">1. Vergehen</option>
-    <option value="2">2. Vergehen</option>
-    <option value="3">3. Vergehen</option>
-  </select>
+  <nav><a href="#">Strafen</a><a href="#befehle">Befehle</a></nav>
 </div></header>
 <main>
-  <div id="list"></div>
-  <h2>Befehle Stufe 1</h2>
-  <table id="cmds"></table>
+  <div id="page-strafen"><div id="list"></div></div>
+  <div id="page-befehle" hidden><div id="cmds"></div></div>
 </main>
 <footer>Quelle: Mirage-Forum · Stand 11.12.2026. Bei Abweichungen gilt immer die aktuelle Forumsregel.</footer>
 <script src="data.js"></script>
@@ -79,28 +80,29 @@ const ALL = MIRAGE.threads.flatMap(th => th.rules.map(r => ({ ...r, th,
   hay: norm([th.name, "§" + r.n, r.t, r.d, r.p, r.k || ""].join(" ")) })));
 
 function copy(text, btn) {
+  const old = btn.textContent;
   const ok = () => { btn.textContent = "Kopiert"; btn.classList.add("done");
-    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1200); };
+    setTimeout(() => { btn.textContent = old; btn.classList.remove("done"); }, 1200); };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok);
   else { const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); ok(); }
 }
 
-function build(rule, act, n) {
-  const rep = +$("#rep").value;
+function build(rule, act, n, rep) {
   const g = `§${rule.n} ${rule.t}${rep > 1 ? ` (${rep}. Vergehen)` : ""} | ${rule.th.url}`;
   return TPL[act].cmd.replace("{id}", $("#pid").value.trim() || "ID").replace("{n}", n).replace("{g}", g);
 }
 
-function actHtml(rule, i, a) {
+// Aktionen mit Dauer: je ein Button für 1./2./3. Vergehen, sonst ein Copy-Button.
+function actHtml(i, a) {
   const [type, range] = a.split(":");
-  const tpl = TPL[type];
-  let num = "";
-  if (range) {
-    const min = +range.split("-")[0];
-    const val = Math.round(min * REPEAT[$("#rep").value]);
-    num = `<input type="number" min="1" value="${val}" title="Bereich laut Regel: ${range}"> ${tpl.unit}${range.includes("-") ? ` <small>(${range})</small>` : ""}`;
-  }
-  return `<span class="act" data-r="${i}" data-a="${type}">${tpl.label} ${num}<button>Copy</button></span>`;
+  const tpl = TPL[type], d = `data-r="${i}" data-a="${type}"`;
+  if (!range) return `<span class="act">${tpl.label} <button ${d} data-v="1">Copy</button></span>`;
+  const min = +range.split("-")[0];
+  const btns = [1, 2, 3].map(v => {
+    const n = Math.round(min * REPEAT[v]);
+    return `<button class="${v > 1 ? "rep" : ""}" ${d} data-v="${v}" data-n="${n}">${v}. Mal · ${n} ${tpl.unit}</button>`;
+  }).join("");
+  return `<span class="act">${tpl.label} <small>(${range} ${tpl.unit})</small> ${btns}</span>`;
 }
 
 function render() {
@@ -121,23 +123,29 @@ function render() {
         <span class="src"><a href="${r.th.url}" target="_blank" rel="noopener">${esc(r.th.name)}</a></span></div>
       <div class="d">${esc(r.d)}</div>
       ${r.p ? `<div class="p">Strafe: <b>${esc(r.p)}</b></div>` : ""}
-      ${r.a.length ? `<div class="acts">${r.a.map(a => actHtml(r, i, a)).join("")}</div>` : ""}
+      ${r.a.length ? `<div class="acts">${r.a.map(a => actHtml(i, a)).join("")}</div>` : ""}
     </div>`).join("") : `<div class="empty">Nichts gefunden.</div>`;
 }
 
 $("#list").addEventListener("click", e => {
-  if (e.target.tagName !== "BUTTON") return;
-  const box = e.target.closest(".act");
-  const n = box.querySelector("input")?.value || "";
-  copy(build(ALL[box.dataset.r], box.dataset.a, n), e.target);
+  const b = e.target.dataset;
+  if (!b.a) return;
+  copy(build(ALL[b.r], b.a, b.n || "", +b.v), e.target);
 });
 
-$("#cmds").innerHTML = MIRAGE.commands.map(c =>
-  `<tr><td>${c.c}</td><td>${esc(c.d)}</td><td><button data-c="${c.c}">Copy</button></td></tr>`).join("");
+$("#cmds").innerHTML = MIRAGE.levels.map(l => `<h2>${esc(l.name)} · ${l.commands.length} Befehle</h2><table>` +
+  l.commands.map(c => `<tr><td>${c.c}</td><td>${esc(c.d)}</td><td><button data-c="${c.c}">Copy</button></td></tr>`).join("") + "</table>").join("");
 $("#cmds").addEventListener("click", e => { if (e.target.dataset.c) copy(e.target.dataset.c, e.target); });
 
 $("#q").addEventListener("input", render);
-$("#rep").addEventListener("change", render);
+function page() {
+  const cmd = location.hash === "#befehle";
+  $("#page-strafen").hidden = cmd; $("#page-befehle").hidden = !cmd;
+  $("#q").hidden = $("#pid").hidden = cmd;
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", (a.getAttribute("href") === "#befehle") === cmd));
+}
+addEventListener("hashchange", page);
+page();
 render();
 </script>
 </body>

@@ -7,3 +7,4 @@ up: "[[README]]"
 
 - 2026-12-11: Projekt angelegt.
 - 2026-12-11: Echte Forum-Regeln (9 Threads, 212 Regeln) + Befehle Stufe 1 in `data.js`. Website `index.html` mit Suche, Copy-Befehl, Wiederholungs-Auswahl. Entwurfs-Katalog entfernt.
+- 2026-12-11: Strafen für 1./2./3. Vergehen direkt als Buttons an jeder Regel. Eigene Seite "Befehle" mit Stufe 1 (Assistant Admin, 8) und Stufe 2 (Junior Admin, 27).
