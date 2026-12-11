@@ -177,7 +177,7 @@ function copy(text, btn) {
 
 const pid = () => $("#pid").value.trim() || "ID";
 const fill = (tpl, n, g) => tpl.replace("{id}", pid()).replace("{n}", n).replace("{g}", g);
-const grund = (rule, rep) => `§${rule.n} ${rule.t}${rep > 1 ? ` (${rep}. Vergehen)` : ""}`;
+const grund = (rule, rep) => `§${rule.n} ${rule.t}${rep ? ` #${rep}` : ""}`;
 function build(rule, act, n, rep) { return fill(TPL[act].cmd, n, grund(rule, rep)); }
 const undoOf = (rule, act) => UNDO[act] ? UNDO[act].replace("{id}", pid()).replace("{g}", `§${rule.n} ${rule.t}`) : "";
 
@@ -192,7 +192,7 @@ function actRows(r, a) {
   const [type, range] = a.split(":");
   const tpl = TPL[type];
   const row = (lbl, cmd) => `<div class="row"><span class="lbl">${lbl}</span><code>${esc(cmd)}</code>${copyBtn(cmd, undoOf(r, type))}</div>`;
-  if (!range) return row(tpl.label, build(r, type, "", 1));
+  if (!range) return row(tpl.label, build(r, type, "", 0));
   const min = +range.split("-")[0];
   return [1, 2, 3].map(v => {
     const n = Math.round(min * REPEAT[v]);
