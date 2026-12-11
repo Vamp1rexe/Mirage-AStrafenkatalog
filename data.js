@@ -302,6 +302,30 @@ window.MIRAGE = {
       { c: "/templeader", d: "Dich selbst temporär als Leader einer Orga setzen: /templeader [Orga] | /templeader 0 = zurück" },
       { c: "/unwarn", d: "Letzte aktive Verwarnung mit Grund entfernen" },
       { c: "/warn", d: "Spieler verwarnen und in Warn-Jail setzen" }
+    ]},
+    { name: "Stufe 4 · Server Admin 2/2", commands: [
+      { c: "/announce", d: "Administrative Ankündigung im Chat an alle Spieler: /announce <Nachricht>" },
+      { c: "/ban", d: "Account bannen und nach Screen kicken" },
+      { c: "/car", d: "Fahrzeug spawnen: /car <model> | Letztes eigenes löschen: /car delete" },
+      { c: "/delcar", d: "Fahrzeug entfernen: /delcar [carid]" },
+      { c: "/delgun", d: "Temporäre Waffe eines Spielers entfernen: /delgun <account-id>" },
+      { c: "/delmyveh", d: "Alle eigenen gespawnten Fahrzeuge löschen" },
+      { c: "/fixcar", d: "Fahrzeug-Zustand reparieren: /fixcar [carid]" },
+      { c: "/genchange", d: "Geschlecht wechseln: /genchange <Account-ID>" },
+      { c: "/gun", d: "Temporäre Waffe an einen Spieler geben: /gun <account-id> <waffentyp> <munition>; 0 = unendlich" },
+      { c: "/namechange", d: "Namen ändern: /namechange <Account-ID> <Vorname> <Nachname>" },
+      { c: "/rdelgun", d: "Temporäre Waffen im Umkreis entfernen: /rdelgun <umkreis in m>; Radius 0 = nur du selbst" },
+      { c: "/rgun", d: "Temporäre Waffe im Umkreis geben: /rgun <umkreis in m> <waffentyp> <munition>; Radius 0 = nur du selbst; 0 Munition = unendlich" },
+      { c: "/rkill", d: "Spieler im Radius töten: /rkill <Radius> (0 = nur du selbst)" },
+      { c: "/rsethp", d: "HP im Umkreis setzen (1-100): /rsethp <umkreis in m> <1-100>; Radius 0 = nur du selbst" },
+      { c: "/sban", d: "Account silent bannen" },
+      { c: "/setengine", d: "Motorzustand setzen: /setengine [carid] [0-100]" },
+      { c: "/setfamchat", d: "Familien-Chat unsichtbar mitlesen: /setfamchat <familienname> (ohne Name: beenden)" },
+      { c: "/setfuel", d: "Fahrzeug-Tank setzen: /setfuel [carid] [0-100]" },
+      { c: "/skick", d: "Spieler silent kicken" },
+      { c: "/smute", d: "Spieler silent muten" },
+      { c: "/swarn", d: "Spieler silent verwarnen" },
+      { c: "/unban", d: "Account mit Grund entbannen" }
     ]}
   ],
   // Ticket-Antworten: Kopier-Symbol = nur Text, Button /ans = "/ans <ID> <Text>".

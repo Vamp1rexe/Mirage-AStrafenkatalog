@@ -14,7 +14,7 @@ Eine Datei `index.html` (HTML + CSS + JS inline) + `data.js`. Kein Build. Nur f�
 | Strafen (`#`) | Suche + Filter-Chips pro Bereich. Treffer: Regeltext, Suchwort gelb markiert, pro Strafe eine Zeile mit fertigem Befehl + Kopier-Symbol. Dauer-Strafen: Zeilen für 1./2./3. Mal. Mehrere Strafarten/Accounts: Zwischenüberschriften (Hauptaccount zuerst). |
 | Tickets (`#tickets`) | Antwort-Bausteine. Kopier-Symbol = nur Text, `/ans` = `/ans <ID> <Text>`. |
 | Infos (`#infos`) | Greenzone-Check (Ort eingeben -> ja/nein) + Karten mit Zeiten & Limits. |
-| Befehle (`#befehle`) | Admin-Befehle Stufe 1 (Assistant Admin), Stufe 2 (Junior Admin), Stufe 3 (Server Admin 1/2). |
+| Befehle (`#befehle`) | Admin-Befehle Stufe 1 (Assistant Admin), Stufe 2 (Junior Admin), Stufe 3 (Server Admin 1/2), Stufe 4 (Server Admin 2/2). |
 
 Rechts: **Zuletzt kopiert** - letzte 10 kopierte Strafen mit Uhrzeit und `[undo]` (kopiert den Rückgängig-Befehl).
 

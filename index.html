@@ -132,11 +132,11 @@
 </div>
 <footer>Quelle: Mirage-Forum · Stand 11.12.2026. Bei Abweichungen gilt immer die aktuelle Forumsregel.</footer>
 <!-- ?v= bei jeder Änderung an data.js hochzählen, sonst lädt der Browser die alte Version -->
-<script src="data.js?v=10"></script>
+<script src="data.js?v=11"></script>
 <script>
 // Befehls-Vorlagen. {id} = Spieler-ID, {n} = Minuten/Tage, {g} = Grund.
-// /warn existiert (Stufe 3), Parameter-Reihenfolge nicht im Panel angegeben.
-// shortcut: ban/perm sind in keiner Stufe-Liste (1-3), Syntax ungeprüft. Anpassen, sobald bekannt.
+// /warn (Stufe 3) und /ban (Stufe 4) existieren, Parameter-Reihenfolge nicht im Panel angegeben.
+// shortcut: Perma-Bann als "/ban {id} perm" ist geraten. Anpassen, sobald bekannt.
 const TPL = {
   jail:  { label: "Jail",       unit: "Min",  cmd: "/jail {id} {n} {g}" },
   ban:   { label: "Bann",       unit: "Tage", cmd: "/ban {id} {n} {g}" },
@@ -146,7 +146,7 @@ const TPL = {
   rmute: { label: "Ticket-Mute", unit: "Min", cmd: "/rmute {id} {n} {g}" }
 };
 // Rückgängig-Befehle für die Seitenleiste. {id} = Spieler-ID, {g} = ursprünglicher Grund. Kick hat keins.
-// /unwarn existiert (Stufe 3). shortcut: /unban ist geraten (in keiner Stufe-Liste). Anpassen, sobald bekannt.
+// /unwarn (Stufe 3) und /unban (Stufe 4, "mit Grund") existieren.
 const UNDO = {
   jail:  "/unjail {id} Korrektur: {g}",
   rmute: "/runmute {id} Korrektur: {g}",

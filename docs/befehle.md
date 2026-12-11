@@ -69,3 +69,30 @@ Generiert aus `data.js`.
 | `/templeader` | Dich selbst temporär als Leader einer Orga setzen: /templeader [Orga] \| /templeader 0 = zurück |
 | `/unwarn` | Letzte aktive Verwarnung mit Grund entfernen |
 | `/warn` | Spieler verwarnen und in Warn-Jail setzen |
+
+## Stufe 4 · Server Admin 2/2
+
+| Befehl | Funktion |
+|--------|----------|
+| `/announce` | Administrative Ankündigung im Chat an alle Spieler: /announce <Nachricht> |
+| `/ban` | Account bannen und nach Screen kicken |
+| `/car` | Fahrzeug spawnen: /car <model> \| Letztes eigenes löschen: /car delete |
+| `/delcar` | Fahrzeug entfernen: /delcar [carid] |
+| `/delgun` | Temporäre Waffe eines Spielers entfernen: /delgun <account-id> |
+| `/delmyveh` | Alle eigenen gespawnten Fahrzeuge löschen |
+| `/fixcar` | Fahrzeug-Zustand reparieren: /fixcar [carid] |
+| `/genchange` | Geschlecht wechseln: /genchange <Account-ID> |
+| `/gun` | Temporäre Waffe an einen Spieler geben: /gun <account-id> <waffentyp> <munition>; 0 = unendlich |
+| `/namechange` | Namen ändern: /namechange <Account-ID> <Vorname> <Nachname> |
+| `/rdelgun` | Temporäre Waffen im Umkreis entfernen: /rdelgun <umkreis in m>; Radius 0 = nur du selbst |
+| `/rgun` | Temporäre Waffe im Umkreis geben: /rgun <umkreis in m> <waffentyp> <munition>; Radius 0 = nur du selbst; 0 Munition = unendlich |
+| `/rkill` | Spieler im Radius töten: /rkill <Radius> (0 = nur du selbst) |
+| `/rsethp` | HP im Umkreis setzen (1-100): /rsethp <umkreis in m> <1-100>; Radius 0 = nur du selbst |
+| `/sban` | Account silent bannen |
+| `/setengine` | Motorzustand setzen: /setengine [carid] [0-100] |
+| `/setfamchat` | Familien-Chat unsichtbar mitlesen: /setfamchat <familienname> (ohne Name: beenden) |
+| `/setfuel` | Fahrzeug-Tank setzen: /setfuel [carid] [0-100] |
+| `/skick` | Spieler silent kicken |
+| `/smute` | Spieler silent muten |
+| `/swarn` | Spieler silent verwarnen |
+| `/unban` | Account mit Grund entbannen |
