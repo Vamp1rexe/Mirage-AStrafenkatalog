@@ -105,8 +105,15 @@ function actHtml(rule, i, a) {
 
 function render() {
   const words = norm($("#q").value).split(/\s+/).filter(Boolean);
-  const hits = ALL.map((r, i) => ({ r, i })).filter(({ r }) =>
-    words.every(w => r.hay.includes(w) || r.hay.replace(/[^a-z0-9]/g, "").includes(w.replace(/[^a-z0-9]/g, ""))));
+  const flat = s => s.replace(/[^a-z0-9§.]/g, "");
+  // Ranking: ganzes Wort in Kurzname/Suchbegriffen > Teil vom Kurznamen > irgendwo im Text.
+  const score = r => words.reduce((s, w) => {
+    const key = norm(r.t + " " + (r.k || "") + " §" + r.n), re = new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z0-9])`);
+    if (re.test(key)) return s + 10;
+    if (key.includes(w) || flat(key).includes(flat(w))) return s + 5;
+    return r.hay.includes(w) || flat(r.hay).includes(flat(w)) ? s + 1 : -1e9;
+  }, 0);
+  const hits = ALL.map((r, i) => ({ r, i, s: score(r) })).filter(h => h.s >= 0).sort((a, b) => b.s - a.s);
   $("#list").innerHTML = hits.length ? hits.map(({ r, i }) => `
     <div class="rule">
       <div class="head"><span class="par">§${esc(r.n)}</span><span class="t">${esc(r.t)}</span>
