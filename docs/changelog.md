@@ -21,3 +21,4 @@ up: "[[README]]"
 - 2026-12-11: Zwischenüberschriften bei mehreren Strafarten; Twinking: Hauptaccount zuerst, dann zusätzliche Konten.
 - 2026-12-11: Mehrfach-Rechner wieder entfernt (Summe falsch, höchste Strafe zählt). Verlauf zurück nach rechts.
 - 2026-12-11: Header zweizeilig (Titel + Menü, darunter Suche + ID). Handy: Deckblatt "Nur am PC".
+- 2026-12-11: Doku aktualisiert: website.md, infos.md, tickets.md (generiert), README/CLAUDE.md auf Stand.

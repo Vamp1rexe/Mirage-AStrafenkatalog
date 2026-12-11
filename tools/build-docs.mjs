@@ -4,7 +4,7 @@ import vm from "node:vm";
 
 const ctx = { window: {} };
 vm.runInNewContext(readFileSync("data.js", "utf8"), ctx);
-const { threads, levels } = ctx.window.MIRAGE;
+const { threads, levels, replies, infos, greenzones } = ctx.window.MIRAGE;
 const cell = s => (s || "-").replace(/\|/g, "\\|");
 
 mkdirSync("docs/regeln", { recursive: true });
@@ -36,5 +36,31 @@ up: "[[README]]"
 Generiert aus \`data.js\`.
 
 ${levels.map(l => `## ${l.name}\n\n| Befehl | Funktion |\n|--------|----------|\n` + l.commands.map(c => `| \`${c.c}\` | ${cell(c.d)} |`).join("\n")).join("\n\n")}
+`);
+writeFileSync("docs/tickets.md", `---
+tags: [mirage, tickets]
+up: "[[README]]"
+---
+
+# Ticket-Antworten
+
+Generiert aus \`data.js\` (\`replies\`). Website: Kopier-Symbol = nur Text, Button \`/ans\` = \`/ans <ID> <Text>\`.
+
+${replies.map(r => "- " + r).join("\n")}
+`);
+writeFileSync("docs/infos.md", `---
+tags: [mirage, infos]
+up: "[[README]]"
+---
+
+# Zeiten, Limits & Greenzonen
+
+Generiert aus \`data.js\` (\`infos\`, \`greenzones\`).
+
+${infos.map(c => `## ${c.name}\n\n| Regel | Quelle |\n|-------|--------|\n` + c.items.map(([t, s]) => `| ${cell(t)} | ${s} |`).join("\n")).join("\n\n")}
+
+## Greenzonen
+
+${Object.entries(greenzones).map(([k, v]) => `- **${k}:** ${v.join(", ")}`).join("\n")}
 `);
 console.log(`${threads.length} Regel-Dateien, ${threads.reduce((s, t) => s + t.rules.length, 0)} Regeln, ${levels.map(l => l.commands.length).join("+")} Befehle`);
