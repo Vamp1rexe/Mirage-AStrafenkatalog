@@ -9,6 +9,8 @@
   :root { --bg:#0a0a0a; --card:#101112; --line:#1f2124; --txt:#f2f2f2; --mut:#8b8f94; --acc:#46b1ff; --ok:#3ecf7a; }
   * { box-sizing: border-box; }
   [hidden] { display:none !important; }
+  :root { color-scheme:dark; accent-color:var(--acc); }
+  input[type=checkbox] { width:15px; height:15px; margin:0; cursor:pointer; }
   body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.5 Inter, "Segoe UI", system-ui, sans-serif; }
   header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 16px; }
   .bar { max-width:1100px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
@@ -29,8 +31,9 @@
   aside h3 button { background:none; color:var(--mut); font-size:12px; padding:0; font-weight:600; }
   .pidbox { display:flex; align-items:center; gap:6px; color:var(--mut); font-size:12px; }
   .pidbox label { display:flex; align-items:center; gap:4px; cursor:pointer; white-space:nowrap; }
-  .pick { margin-left:8px; background:transparent; color:var(--mut); border:1px solid var(--line); padding:2px 8px; font-size:12px; }
-  .pick:hover { color:var(--acc); border-color:var(--acc); }
+  .pick { margin-left:8px; background:#0f2233; color:var(--acc); border:1px solid #16324a; padding:3px 10px; font-size:12px; }
+  .pick:hover { background:var(--acc); color:#06121c; }
+  .hint { color:var(--mut); font-size:13px; }
   .pick.on { background:var(--acc); color:#06121c; border-color:var(--acc); }
   #multi { margin-bottom:16px; }
   .mi { border-top:1px solid var(--line); padding:6px 0; font-size:13px; }
@@ -120,7 +123,7 @@
   </div>
   <div id="page-befehle" class="page" hidden><div id="cmds"></div></div>
 </main>
-<aside><div id="multi" hidden></div><h3>Zuletzt kopiert <button id="histclear" title="Verlauf leeren">leeren</button></h3><div id="hist"></div></aside>
+<aside><div id="multi"></div><h3>Zuletzt kopiert <button id="histclear" title="Verlauf leeren">leeren</button></h3><div id="hist"></div></aside>
 </div>
 <footer>Quelle: Mirage-Forum · Stand 11.12.2026. Bei Abweichungen gilt immer die aktuelle Forumsregel.</footer>
 <!-- ?v= bei jeder Änderung an data.js hochzählen, sonst lädt der Browser die alte Version -->
@@ -245,8 +248,7 @@ function opts(r) {
 }
 function renderMulti() {
   const box = $("#multi");
-  box.hidden = !picks.length;
-  if (!picks.length) { box.innerHTML = ""; return; }
+  if (!picks.length) { box.innerHTML = `<h3>Mehrere Verstöße</h3><div class="hint">Klicke bei Regeln auf <b style="color:var(--acc)">+ Mehrfach</b>, um mehrere Verstöße zu einer Strafe zusammenzurechnen.</div>`; return; }
   const items = picks.map(p => { const r = ALL[p.i], o = opts(r)[p.a]; return { r, p, type: o.type, n: Math.round(o.base * REPEAT[p.v]), g: grund(r, p.v) }; });
   const list = items.map(({ r, p }, k) => `<div class="mi"><button class="x" data-unpick="${k}" title="Entfernen">✕</button><b>§${esc(r.n)}</b> ${esc(r.t)}<br>
     <select data-k="${k}" data-f="a">${opts(r).map((o, j) => `<option value="${j}"${j === p.a ? " selected" : ""}>${TPL[o.type].label}${o.base ? " " + o.base + " " + TPL[o.type].unit : ""}</option>`).join("")}</select>
@@ -314,6 +316,7 @@ function page() {
 addEventListener("hashchange", page);
 page();
 render();
+renderMulti();
 </script>
 </body>
 </html>
