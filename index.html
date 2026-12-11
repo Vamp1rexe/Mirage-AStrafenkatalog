@@ -24,14 +24,17 @@
   .d { color:#c9ccd1; margin:6px 0; }
   .p { color:var(--mut); font-size:14px; }
   .p b { color:var(--txt); }
-  .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
-  .act { display:flex; align-items:center; gap:6px; background:#1d2027; border:1px solid var(--line); border-radius:6px; padding:4px 6px 4px 10px; }
-  .act small { color:var(--mut); }
+  .acts { display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+  .row { display:flex; align-items:center; gap:10px; background:#1d2027; border:1px solid var(--line); border-radius:6px; padding:6px 6px 6px 10px; }
+  .lbl { min-width:140px; font-weight:600; white-space:nowrap; }
+  .row code { flex:1; color:#c9ccd1; font:13px/1.4 ui-monospace, Consolas, monospace; word-break:break-all; }
+  .ico { background:transparent; border:1px solid var(--line); color:var(--txt); padding:6px; display:flex; }
+  .ico:hover { border-color:var(--acc); color:var(--acc); }
+  .ico.done { border-color:var(--ok); color:var(--ok); background:transparent; }
+  .ico svg { width:18px; height:18px; pointer-events:none; }
   nav { display:flex; gap:4px; }
   nav a { color:var(--mut); text-decoration:none; padding:8px 12px; border-radius:6px; font-weight:600; }
   nav a.on { color:#111; background:var(--acc); }
-  button.rep { background:#2a2e36; color:var(--txt); }
-  button.rep:hover { background:var(--acc); color:#111; }
   button { background:var(--acc); color:#111; border:0; border-radius:5px; padding:6px 12px; font-weight:700; cursor:pointer; }
   button.done { background:var(--ok); }
   h2 { font-size:16px; color:var(--acc); margin:28px 0 10px; }
@@ -40,7 +43,7 @@
   td { padding:8px 12px; border-top:1px solid var(--line); }
   td:first-child { font-weight:700; white-space:nowrap; }
   td:nth-child(2) { color:var(--mut); }
-  td:last-child { text-align:right; }
+  td:last-child { width:1%; }
   .empty { color:var(--mut); padding:20px 0; }
   footer { max-width:1100px; margin:0 auto; padding:16px; color:var(--mut); font-size:13px; border-top:1px solid var(--line); }
 </style>
@@ -80,10 +83,13 @@ const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const ALL = MIRAGE.threads.flatMap(th => th.rules.map(r => ({ ...r, th,
   hay: norm([th.name, "§" + r.n, r.t, r.d, r.p, r.k || ""].join(" ")) })));
 
+const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>';
+const copyBtn = text => `<button class="ico" title="Kopieren" data-cmd="${esc(text)}">${ICON}</button>`;
+
 function copy(text, btn) {
-  const old = btn.textContent;
-  const ok = () => { btn.textContent = "Kopiert"; btn.classList.add("done");
-    setTimeout(() => { btn.textContent = old; btn.classList.remove("done"); }, 1200); };
+  const ok = () => { btn.innerHTML = CHECK; btn.classList.add("done");
+    setTimeout(() => { btn.innerHTML = ICON; btn.classList.remove("done"); }, 1200); };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok);
   else { const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); ok(); }
 }
@@ -93,17 +99,17 @@ function build(rule, act, n, rep) {
   return TPL[act].cmd.replace("{id}", $("#pid").value.trim() || "ID").replace("{n}", n).replace("{g}", g);
 }
 
-// Aktionen mit Dauer: je ein Button für 1./2./3. Vergehen, sonst ein Copy-Button.
-function actHtml(i, a) {
+// Eine Zeile pro Strafe: Label, fertiger Befehl, Kopier-Symbol. Mit Dauer: Zeilen für 1./2./3. Vergehen.
+function actHtml(r, a) {
   const [type, range] = a.split(":");
-  const tpl = TPL[type], d = `data-r="${i}" data-a="${type}"`;
-  if (!range) return `<span class="act">${tpl.label} <button ${d} data-v="1">Copy</button></span>`;
+  const tpl = TPL[type];
+  const row = (lbl, cmd) => `<div class="row"><span class="lbl">${lbl}</span><code>${esc(cmd)}</code>${copyBtn(cmd)}</div>`;
+  if (!range) return row(tpl.label, build(r, type, "", 1));
   const min = +range.split("-")[0];
-  const btns = [1, 2, 3].map(v => {
+  return [1, 2, 3].map(v => {
     const n = Math.round(min * REPEAT[v]);
-    return `<button class="${v > 1 ? "rep" : ""}" ${d} data-v="${v}" data-n="${n}">${v}. Mal · ${n} ${tpl.unit}</button>`;
+    return row(`${tpl.label} · ${v}. Mal · ${n} ${tpl.unit}`, build(r, type, n, v));
   }).join("");
-  return `<span class="act">${tpl.label} <small>(${range} ${tpl.unit})</small> ${btns}</span>`;
 }
 
 function render() {
@@ -124,21 +130,17 @@ function render() {
         <span class="src"><a href="${r.th.url}" target="_blank" rel="noopener">${esc(r.th.name)}</a></span></div>
       <div class="d">${esc(r.d)}</div>
       ${r.p ? `<div class="p">Strafe: <b>${esc(r.p)}</b></div>` : ""}
-      ${r.a.length ? `<div class="acts">${r.a.map(a => actHtml(i, a)).join("")}</div>` : ""}
+      ${r.a.length ? `<div class="acts">${r.a.map(a => actHtml(r, a)).join("")}</div>` : ""}
     </div>`).join("") : `<div class="empty">Nichts gefunden.</div>`;
 }
 
-$("#list").addEventListener("click", e => {
-  const b = e.target.dataset;
-  if (!b.a) return;
-  copy(build(ALL[b.r], b.a, b.n || "", +b.v), e.target);
-});
+document.addEventListener("click", e => { const b = e.target.closest("[data-cmd]"); if (b) copy(b.dataset.cmd, b); });
 
 $("#cmds").innerHTML = MIRAGE.levels.map(l => `<h2>${esc(l.name)} · ${l.commands.length} Befehle</h2><table>` +
-  l.commands.map(c => `<tr><td>${c.c}</td><td>${esc(c.d)}</td><td><button data-c="${c.c}">Copy</button></td></tr>`).join("") + "</table>").join("");
-$("#cmds").addEventListener("click", e => { if (e.target.dataset.c) copy(e.target.dataset.c, e.target); });
+  l.commands.map(c => `<tr><td>${c.c}</td><td>${esc(c.d)}</td><td>${copyBtn(c.c)}</td></tr>`).join("") + "</table>").join("");
 
 $("#q").addEventListener("input", render);
+$("#pid").addEventListener("input", render);
 function page() {
   const cmd = location.hash === "#befehle";
   $("#page-strafen").hidden = cmd; $("#page-befehle").hidden = !cmd;
