@@ -31,7 +31,7 @@
   input, select { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:8px 10px; font:inherit; }
   #q { flex:1; font-size:16px; padding:10px 14px; }
   #pid { width:140px; padding:10px 12px; }
-  .layout { max-width:1440px; margin:0 auto; padding:16px; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:20px; align-items:start; }
+  .layout { max-width:1472px; margin:0 auto; padding:16px; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:20px; align-items:start; }
   @media (max-width:1100px) { .layout { grid-template-columns:1fr; } }
   .chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
   .chip { background:var(--card); color:var(--mut); border:1px solid var(--line); border-radius:20px; padding:5px 12px; font-weight:600; font-size:13px; }
@@ -104,7 +104,7 @@
   td:nth-child(2) { color:var(--mut); }
   td:last-child { width:1%; }
   .empty { color:var(--mut); padding:20px 0; }
-  footer { max-width:1440px; margin:0 auto; padding:16px; color:var(--mut); font-size:13px; border-top:1px solid var(--line); }
+  footer { max-width:1472px; margin:0 auto; padding:16px; color:var(--mut); font-size:13px; border-top:1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -114,7 +114,7 @@
   <nav><a href="#">Strafen</a><a href="#tickets">Tickets</a><a href="#infos">Infos</a><a href="#befehle">Befehle</a></nav>
 </div>
 <div class="tools">
-  <input id="q" type="search"placeholder="Suchen: fail rp, car ramming, rk, dm, greenzone, §1.7 ..." autofocus>
+  <input id="q" type="search" placeholder="Suchen: fail rp, car ramming, rk, dm, greenzone, §1.7 ..." autofocus>
   <span class="pidbox"><input id="pid" placeholder="Spieler-ID"><label title="ID im Browser speichern, bleibt nach Reload"><input type="checkbox" id="pidkeep"> merken</label><button id="reset" title="Suche, Kategorie und Spieler-ID zurücksetzen">Reset</button></span>
 </div></header>
 <div class="layout">
