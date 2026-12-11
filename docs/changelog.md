@@ -10,3 +10,4 @@ up: "[[README]]"
 - 2026-12-11: Strafen für 1./2./3. Vergehen direkt als Buttons an jeder Regel. Eigene Seite "Befehle" mit Stufe 1 (Assistant Admin, 8) und Stufe 2 (Junior Admin, 27).
 - 2026-12-11: Strafen untereinander, Befehl sichtbar, Kopier-Symbol statt Button (auch auf Befehle-Seite).
 - 2026-12-11: Label-Spalte feste Breite, Befehle bündig.
+- 2026-12-11: Farben an Mirage-Forum angepasst (schwarz + blau).
