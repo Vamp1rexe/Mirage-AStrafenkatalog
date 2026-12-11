@@ -1,7 +1,7 @@
 // Quelle: Mirage Forum, DE | Server #1 > Server Regeln (Stand 2026-12-11).
 // Felder: n = Paragraph, t = Kurzname (geht in den Grund), d = Regeltext, p = Strafe laut Forum,
 // a = kopierbare Aktionen ("jail:120", "jail:120-180", "ban:7", "ban:1-30", "perm", "warn", "kick", "rmute:30-60"),
-// k = extra Suchbegriffe.
+// k = extra Suchbegriffe. d als Array = Aufzählung, c = "no"/"ok" färbt die Punkte rot/grün.
 window.MIRAGE = {
   threads: [
     { key: "allg", name: "Allgemeine Regeln", url: "https://www.gta5mirage.com/forum/de-server-1/thread/245", rules: [
@@ -233,8 +233,8 @@ window.MIRAGE = {
       { n: "16", t: "Regelwidrige Versprechen", d: "Es ist verboten, bei den Wahlen Versprechungen zu machen, die gegen die Serverregeln verstoßen.", p: "", a: [] }
     ]},
     { key: "mods", name: "Modifikationsrichtlinien", url: "https://www.gta5mirage.com/forum/de-server-1/thread/321", rules: [
-      { n: "Verboten", t: "Verbotene Modifikation", d: "Clear Water; Tracer; Entfernen oder Verringern von Wellen; Vergrößerung von Hitboxen; Entfernen von 2D-Objekten (Büsche, Bäume, Gras, Pflanzen, Vegetation); jegliche Veränderungen, welche die Sicht verbessern oder Spielobjekte ausblenden/entfernen; Entfernen/Anpassen von Rauch-, Nebel- oder Wettereffekten für Spielvorteil; veränderte Texturen, durch die Spieler oder Fahrzeuge leichter erkennbar sind; Cheats, Injectoren, Mod-Menüs und externe Programme mit unfairem Vorteil; nachziehende Hiteffekte; unterschiedliche Hiteffekte bei Treffern; Hitsounds; Minimap mit Nummerierungen; Vergrößerung von Waffen für Spielvorteil; Pingshifting (VPN-/Ping-Abuse); Größenveränderung der Minimap.", p: "Sanktion nach Regelwerk (externe Software: Allg. §4.1 Bann 30-60 Tage)", a: [], k: "mod clear water tracer hitbox hitsound minimap vpn ping" },
-      { n: "Erlaubt", t: "Erlaubte Modifikationen", d: "Angepasste Minimap (Größe unverändert, keine Nummerierungen); individuelle HUD-Anpassungen; ReShade ohne Effekte, die die Sicht auf Spieler verbessern; FPS-Optimierungen ohne Entfernen/Verändern von Spielobjekten; All Day / All Night; Custom Sky; einheitliche Hiteffekte; legale Redux-Modifikationen; Roads (veränderte Straßentexturen); Farbveränderungen von Bäumen oder Laternen; Custom Crosshair; Grafikmodifikationen ohne unfairen Spielvorteil.", p: "", a: [], k: "mod reshade redux crosshair" }
+      { n: "Verboten", t: "Verbotene Modifikation", d: ["Clear Water","Tracer","Entfernen oder Verringern von Wellen","Vergrößerung von Hitboxen","Entfernen von 2D-Objekten (Büsche, Bäume, Gras, Pflanzen, Vegetation)","Jegliche Veränderungen, welche die Sicht verbessern oder Spielobjekte ausblenden/entfernen","Entfernen/Anpassen von Rauch-, Nebel- oder Wettereffekten für Spielvorteil","Veränderte Texturen, durch die Spieler oder Fahrzeuge leichter erkennbar sind","Cheats, Injectoren, Mod-Menüs und externe Programme mit unfairem Vorteil","Nachziehende Hiteffekte","Unterschiedliche Hiteffekte bei Treffern","Hitsounds","Minimap mit Nummerierungen","Vergrößerung von Waffen für Spielvorteil","Pingshifting (VPN-/Ping-Abuse)","Größenveränderung der Minimap"], c: "no", p: "Sanktion nach Regelwerk (externe Software: Allg. §4.1 Bann 30-60 Tage)", a: [], k: "mod clear water tracer hitbox hitsound minimap vpn ping" },
+      { n: "Erlaubt", t: "Erlaubte Modifikationen", d: ["Angepasste Minimap (Größe unverändert, keine Nummerierungen)","Individuelle HUD-Anpassungen","ReShade ohne Effekte, die die Sicht auf Spieler verbessern","FPS-Optimierungen ohne Entfernen/Verändern von Spielobjekten","All Day / All Night","Custom Sky","Einheitliche Hiteffekte","Legale Redux-Modifikationen","Roads (veränderte Straßentexturen)","Farbveränderungen von Bäumen oder Laternen","Custom Crosshair","Grafikmodifikationen ohne unfairen Spielvorteil"], c: "ok", p: "", a: [], k: "mod reshade redux crosshair" }
     ]}
   ],
   // Admin-Befehle aus dem Admin-Panel (Screenshots 2026-12-11).

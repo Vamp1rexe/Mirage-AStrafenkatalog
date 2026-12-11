@@ -12,3 +12,4 @@ up: "[[README]]"
 - 2026-12-11: Label-Spalte feste Breite, Befehle bündig.
 - 2026-12-11: Farben an Mirage-Forum angepasst (schwarz + blau).
 - 2026-12-11: Forum-Link aus kopierten Befehlen entfernt.
+- 2026-12-11: Mod-Richtlinien als Liste (rot verboten, grün erlaubt).

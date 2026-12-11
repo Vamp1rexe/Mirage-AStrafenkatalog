@@ -9,7 +9,7 @@ const cell = s => (s || "-").replace(/\|/g, "\\|");
 
 mkdirSync("docs/regeln", { recursive: true });
 for (const th of threads) {
-  const rows = th.rules.map(r => `| §${r.n} | ${cell(r.t)} | ${cell(r.d)} | ${cell(r.p)} |`).join("\n");
+  const rows = th.rules.map(r => `| §${r.n} | ${cell(r.t)} | ${cell([].concat(r.d).join("; "))} | ${cell(r.p)} |`).join("\n");
   writeFileSync(`docs/regeln/${th.key}.md`, `---
 tags: [mirage, regeln]
 up: "[[README]]"

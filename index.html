@@ -23,6 +23,11 @@
   .src { margin-left:auto; color:var(--mut); font-size:13px; }
   .src a { color:var(--mut); }
   .d { color:#c9ccd1; margin:6px 0; }
+  ul.d { margin:8px 0; padding-left:0; list-style:none; columns:2 320px; column-gap:24px; }
+  ul.d li { padding:3px 0 3px 18px; position:relative; break-inside:avoid; }
+  ul.d li::before { content:""; position:absolute; left:2px; top:11px; width:7px; height:7px; border-radius:50%; background:var(--acc); }
+  ul.d.no li::before { background:#ff5a5a; }
+  ul.d.ok li::before { background:var(--ok); }
   .p { color:var(--mut); font-size:14px; }
   .p b { color:var(--txt); }
   .acts { display:flex; flex-direction:column; gap:6px; margin-top:8px; }
@@ -64,7 +69,7 @@
 </main>
 <footer>Quelle: Mirage-Forum · Stand 11.12.2026. Bei Abweichungen gilt immer die aktuelle Forumsregel.</footer>
 <!-- ?v= bei jeder Änderung an data.js hochzählen, sonst lädt der Browser die alte Version -->
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script>
 // Befehls-Vorlagen. {id} = Spieler-ID, {n} = Minuten/Tage, {g} = Grund.
 // shortcut: ban/perm/warn sind nicht in der Stufe-1-Liste, Syntax ungeprüft. Anpassen, sobald bekannt.
@@ -84,7 +89,7 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 const ALL = MIRAGE.threads.flatMap(th => th.rules.map(r => ({ ...r, th,
-  hay: norm([th.name, "§" + r.n, r.t, r.d, r.p, r.k || ""].join(" ")) })));
+  hay: norm([th.name, "§" + r.n, r.t, [].concat(r.d).join(" "), r.p, r.k || ""].join(" ")) })));
 
 const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>';
@@ -129,9 +134,9 @@ function render() {
   const hits = ALL.map((r, i) => ({ r, i, s: score(r) + (phrase && flat(norm(r.t)).includes(phrase) ? 3 : 0) })).filter(h => h.s >= 0).sort((a, b) => b.s - a.s);
   $("#list").innerHTML = hits.length ? hits.map(({ r, i }) => `
     <div class="rule">
-      <div class="head"><span class="par">§${esc(r.n)}</span><span class="t">${esc(r.t)}</span>
+      <div class="head"><span class="par">${/^\d/.test(r.n) ? "§" : ""}${esc(r.n)}</span><span class="t">${esc(r.t)}</span>
         <span class="src"><a href="${r.th.url}" target="_blank" rel="noopener">${esc(r.th.name)}</a></span></div>
-      <div class="d">${esc(r.d)}</div>
+      ${Array.isArray(r.d) ? `<ul class="d ${r.c || ""}">${r.d.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<div class="d">${esc(r.d)}</div>`}
       ${r.p ? `<div class="p">Strafe: <b>${esc(r.p)}</b></div>` : ""}
       ${r.a.length ? `<div class="acts">${r.a.map(a => actHtml(r, a)).join("")}</div>` : ""}
     </div>`).join("") : `<div class="empty">Nichts gefunden.</div>`;
