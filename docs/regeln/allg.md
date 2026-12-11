@@ -14,7 +14,7 @@ Quelle: https://www.gta5mirage.com/forum/de-server-1/thread/245
 | §1.1 | Account geteilt/verkauft | Der erstellte Account ist Eigentum des Erstellers. Der Account darf nicht geteilt oder verkauft werden. | Permanenter Bann |
 | §1.2 | Account-Verantwortung | Der Inhaber ist für seinen Account voll verantwortlich. Die Administration trägt keine Verantwortung für deinen Account. Wenn der Zugang zum Account verloren geht (z. B. durch Hacking), wird dein Account mit denselben Strafen belangt. | - |
 | §1.3 | Betrug | Jeder Betrug gegenüber anderen Spielern ist verboten. | Permanenter Bann - Geld wird im Ermessen eines Administrators zurückerstattet. |
-| §1.4 | Twinking | Es ist verboten, mehr als einen zusätzlichen Account zu haben (Twinking). | Permanenter Bann für alle zusätzlichen Konten \| Hauptaccount Bann 60 Tage |
+| §1.4 | Twinking | Es ist verboten, mehr als einen zusätzlichen Account zu haben (Twinking). | Hauptaccount Bann 60 Tage \| Permanenter Bann für alle zusätzlichen Konten |
 | §1.5 | Mehr als 1 Business | Es ist verboten, mehr als 1 Business zu besitzen. 1 Person - 1 Business (Familienbusiness ausgeschlossen). | Bann 30 Tage |
 | §1.6 | Echtgeldhandel | Der Versuch, Spiel-Eigentum für Echtgeld zu verkaufen/kaufen ist verboten. | Permanenter Bann |
 | §1.7 | Geschenk über 5 Mio | Es ist verboten, Eigentum als Geschenk zu übertragen, dessen Gesamtbetrag 5.000.000$ übersteigt (Sie dürfen 5.000.000$ erhalten und 5.000.000$ pro Tag überweisen.) (Es ist erlaubt, Geld vom/auf das Familienguthaben abzuheben/einzuzahlen.) | Bann 60 Tage |
