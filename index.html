@@ -13,23 +13,34 @@
   input[type=checkbox] { width:15px; height:15px; margin:0; cursor:pointer; }
   body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.5 Inter, "Segoe UI", system-ui, sans-serif; }
   header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 16px; }
-  .bar { max-width:1100px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .bar { max-width:1440px; margin:0 auto; display:flex; gap:16px; align-items:center; }
+  .bar nav { margin-left:auto; }
+  .tools { max-width:1440px; margin:12px auto 0; display:flex; gap:12px; align-items:center; }
+  #mobile { display:none; }
+  @media (max-width:900px) {
+    #mobile { display:flex; position:fixed; inset:0; z-index:99; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:32px; text-align:center;
+      background:radial-gradient(circle at 30% 20%, #46b1ff 0%, #1a6fb8 45%, #0a2a4a 100%); color:#fff; }
+    #mobile img { width:96px; }
+    #mobile h2 { all:unset; font-size:26px; font-weight:800; text-transform:uppercase; }
+    #mobile p { margin:0; font-size:17px; max-width:340px; opacity:.9; }
+    body { overflow:hidden; }
+  }
   h1 { font-size:19px; margin:0 12px 0 0; font-weight:800; text-transform:uppercase; letter-spacing:.3px; }
   h1 span { color:var(--acc); }
   h1 img { height:28px; vertical-align:middle; margin-right:8px; }
   input, select { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:8px 10px; font:inherit; }
-  #q { flex:1; min-width:220px; font-size:16px; }
-  #pid { width:110px; }
+  #q { flex:1; font-size:16px; padding:10px 14px; }
+  #pid { width:140px; padding:10px 12px; }
   .layout { max-width:1440px; margin:0 auto; padding:16px; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:20px; align-items:start; }
   @media (max-width:1100px) { .layout { grid-template-columns:1fr; } }
   .chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
   .chip { background:var(--card); color:var(--mut); border:1px solid var(--line); border-radius:20px; padding:5px 12px; font-weight:600; font-size:13px; }
   .chip:hover { color:var(--txt); border-color:var(--acc); }
   .chip.on { background:var(--acc); color:#06121c; border-color:var(--acc); }
-  aside { position:sticky; top:76px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; max-height:calc(100vh - 96px); overflow:auto; }
+  aside { position:sticky; top:140px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; max-height:calc(100vh - 160px); overflow:auto; }
   aside h3 { margin:0 0 10px; font-size:14px; color:var(--acc); display:flex; justify-content:space-between; align-items:center; }
   aside h3 button { background:none; color:var(--mut); font-size:12px; padding:0; font-weight:600; }
-  .pidbox { display:flex; align-items:center; gap:6px; color:var(--mut); font-size:12px; }
+  .pidbox { display:flex; align-items:center; gap:10px; color:var(--mut); font-size:13px; }
   .pidbox label { display:flex; align-items:center; gap:4px; cursor:pointer; white-space:nowrap; }
   .grp { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--acc); margin:8px 0 2px; padding-left:2px; }
   .grp:first-child { margin-top:0; }
@@ -97,11 +108,14 @@
 </style>
 </head>
 <body>
+<div id="mobile"><img src="https://www.gta5mirage.com/MirageRP-Logo.png" alt=""><h2>Nur am PC</h2><p>Der Mirage Strafenkatalog ist nur für den PC gemacht. Bitte öffne die Seite am Computer.</p></div>
 <header><div class="bar">
   <h1><img src="https://www.gta5mirage.com/MirageRP-Logo.png" alt="">Mirage <span>Strafenkatalog</span></h1>
+  <nav><a href="#">Strafen</a><a href="#tickets">Tickets</a><a href="#infos">Infos</a><a href="#befehle">Befehle</a></nav>
+</div>
+<div class="tools">
   <input id="q" type="search" placeholder="Suchen: fail rp, car ramming, rk, dm, greenzone, §1.7 ..." autofocus>
   <span class="pidbox"><input id="pid" placeholder="Spieler-ID"><label title="ID im Browser speichern, bleibt nach Reload"><input type="checkbox" id="pidkeep"> merken</label></span>
-  <nav><a href="#">Strafen</a><a href="#tickets">Tickets</a><a href="#infos">Infos</a><a href="#befehle">Befehle</a></nav>
 </div></header>
 <div class="layout">
 <main>
@@ -275,6 +289,7 @@ function page() {
   document.querySelectorAll(".page").forEach(el => el.hidden = el.id !== "page-" + p);
   $("#q").hidden = p !== "strafen";
   $(".pidbox").hidden = p !== "strafen" && p !== "tickets";
+  $(".tools").hidden = p !== "strafen" && p !== "tickets";
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", (a.getAttribute("href").slice(1) || "strafen") === p));
 }
 addEventListener("hashchange", page);
