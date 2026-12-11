@@ -291,7 +291,7 @@ window.MIRAGE = {
   // Ticket-Antworten: Kopier-Symbol = nur Text, Button /ans = "/ans <ID> <Text>".
   replies: [
     "Ich schau mal vorbei.",
-    "Ich schau mich mal um.",
+    "Ich schau mich mal rum.",
     "Moment, bin gleich bei dir.",
     "Bin unterwegs, bleib kurz da wo du bist.",
     "Bin noch an einem anderen Ticket, du bist als Nächstes dran.",
