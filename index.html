@@ -36,6 +36,8 @@
   .pidbox label { display:flex; align-items:center; gap:4px; cursor:pointer; white-space:nowrap; }
   .pick { margin-left:8px; background:#0f2233; color:var(--acc); border:1px solid #16324a; padding:3px 10px; font-size:12px; }
   .pick:hover { background:var(--acc); color:#06121c; }
+  .grp { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--acc); margin:8px 0 2px; padding-left:2px; }
+  .grp:first-child { margin-top:0; }
   .hint { color:var(--mut); font-size:13px; }
   .pick.on { background:var(--acc); color:#06121c; border-color:var(--acc); }
   .mi { background:#0c0d0e; border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px; font-size:13px; }
@@ -138,7 +140,7 @@
 </div>
 <footer>Quelle: Mirage-Forum · Stand 11.12.2026. Bei Abweichungen gilt immer die aktuelle Forumsregel.</footer>
 <!-- ?v= bei jeder Änderung an data.js hochzählen, sonst lädt der Browser die alte Version -->
-<script src="data.js?v=7"></script>
+<script src="data.js?v=8"></script>
 <script>
 // Befehls-Vorlagen. {id} = Spieler-ID, {n} = Minuten/Tage, {g} = Grund.
 // shortcut: ban/perm/warn sind nicht in der Stufe-1-Liste, Syntax ungeprüft. Anpassen, sobald bekannt.
@@ -188,7 +190,13 @@ function build(rule, act, n, rep) { return fill(TPL[act].cmd, n, grund(rule, rep
 const undoOf = (rule, act) => UNDO[act] ? UNDO[act].replace("{id}", pid()).replace("{g}", `§${rule.n} ${rule.t}`) : "";
 
 // Eine Zeile pro Strafe: Label, fertiger Befehl, Kopier-Symbol. Mit Dauer: Zeilen für 1./2./3. Vergehen.
+// Aktion "typ:dauer@Gruppe" - Gruppe (z.B. Hauptaccount) wird als Zwischenüberschrift gezeigt.
 function actHtml(r, a) {
+  const [act, group] = a.split("@");
+  const head = group || (r.a.length > 1 ? TPL[act.split(":")[0]].label : "");
+  return (head ? `<div class="grp">${esc(head)}</div>` : "") + actRows(r, act);
+}
+function actRows(r, a) {
   const [type, range] = a.split(":");
   const tpl = TPL[type];
   const row = (lbl, cmd) => `<div class="row"><span class="lbl">${lbl}</span><code>${esc(cmd)}</code>${copyBtn(cmd, undoOf(r, type))}</div>`;
@@ -255,14 +263,14 @@ document.addEventListener("click", e => {
 // shortcut: Summe pro Strafart ist eigene Annahme (Forum §7.2: Ermessen). Perma schlägt alles.
 let picks = [];
 function opts(r) {
-  return r.a.map(a => { const [type, range] = a.split(":"); return { type, base: range ? +range.split("-")[0] : 0 }; });
+  return r.a.map(a => { const [act, group] = a.split("@"), [type, range] = act.split(":"); return { type, group, base: range ? +range.split("-")[0] : 0 }; });
 }
 function renderMulti() {
   const box = $("#multi");
   if (!picks.length) { box.innerHTML = `<h3>Mehrere Verstöße</h3><div class="hint">Klicke bei Regeln auf <b style="color:var(--acc)">+ Mehrfach</b>, um mehrere Verstöße zu einer Strafe zusammenzurechnen.</div>`; return; }
   const items = picks.map(p => { const r = ALL[p.i], o = opts(r)[p.a]; return { r, p, type: o.type, n: Math.round(o.base * REPEAT[p.v]), g: grund(r, p.v) }; });
   const list = items.map(({ r, p }, k) => `<div class="mi"><div class="top"><b>§${esc(r.n)}</b><span>${esc(r.t)}</span><button class="x" data-unpick="${k}" title="Entfernen">✕</button></div>
-    <div class="sel"><select data-k="${k}" data-f="a">${opts(r).map((o, j) => `<option value="${j}"${j === p.a ? " selected" : ""}>${TPL[o.type].label}${o.base ? " " + o.base + " " + TPL[o.type].unit : ""}</option>`).join("")}</select>
+    <div class="sel"><select data-k="${k}" data-f="a">${opts(r).map((o, j) => `<option value="${j}"${j === p.a ? " selected" : ""}>${o.group ? o.group + ": " : ""}${TPL[o.type].label}${o.base ? " " + o.base + " " + TPL[o.type].unit : ""}</option>`).join("")}</select>
     <select data-k="${k}" data-f="v">${[1, 2, 3].map(v => `<option value="${v}"${v === p.v ? " selected" : ""}>${v}. Mal</option>`).join("")}</select></div></div>`).join("");
   const perm = items.filter(x => x.type === "perm");
   const groups = perm.length ? { perm } : items.reduce((m, x) => ((m[x.type] ||= []).push(x), m), {});

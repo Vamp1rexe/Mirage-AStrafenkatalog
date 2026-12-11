@@ -1,6 +1,7 @@
 // Quelle: Mirage Forum, DE | Server #1 > Server Regeln (Stand 2026-12-11).
 // Felder: n = Paragraph, t = Kurzname (geht in den Grund), d = Regeltext, p = Strafe laut Forum,
 // a = kopierbare Aktionen ("jail:120", "jail:120-180", "ban:7", "ban:1-30", "perm", "warn", "kick", "rmute:30-60"),
+//     optional "@Gruppe" als Zwischenüberschrift, z.B. "ban:60@Hauptaccount" (Hauptaccount immer zuerst),
 // k = extra Suchbegriffe. d als Array = Aufzählung, c = "no"/"ok" färbt die Punkte rot/grün.
 // Greenzonen nach Kategorie (Greenzone-Regeln, thread/243). Wird unten in die Regel "Liste" und in den Greenzone-Check übernommen.
 const GREENZONES = {
@@ -17,7 +18,7 @@ window.MIRAGE = {
       { n: "1.1", t: "Account geteilt/verkauft", d: "Der erstellte Account ist Eigentum des Erstellers. Der Account darf nicht geteilt oder verkauft werden.", p: "Permanenter Bann", a: ["perm"], k: "account sharing" },
       { n: "1.2", t: "Account-Verantwortung", d: "Der Inhaber ist für seinen Account voll verantwortlich. Die Administration trägt keine Verantwortung für deinen Account. Wenn der Zugang zum Account verloren geht (z. B. durch Hacking), wird dein Account mit denselben Strafen belangt.", p: "", a: [] },
       { n: "1.3", t: "Betrug", d: "Jeder Betrug gegenüber anderen Spielern ist verboten.", p: "Permanenter Bann - Geld wird im Ermessen eines Administrators zurückerstattet.", a: ["perm"], k: "scam scamming" },
-      { n: "1.4", t: "Twinking", d: "Es ist verboten, mehr als einen zusätzlichen Account zu haben (Twinking).", p: "Permanenter Bann für alle zusätzlichen Konten | Hauptaccount Bann 60 Tage", a: ["perm", "ban:60"], k: "twink alt zweitaccount" },
+      { n: "1.4", t: "Twinking", d: "Es ist verboten, mehr als einen zusätzlichen Account zu haben (Twinking).", p: "Permanenter Bann für alle zusätzlichen Konten | Hauptaccount Bann 60 Tage", a: ["ban:60@Hauptaccount", "perm@Alle zusätzlichen Konten"], k: "twink alt zweitaccount" },
       { n: "1.5", t: "Mehr als 1 Business", d: "Es ist verboten, mehr als 1 Business zu besitzen. 1 Person - 1 Business (Familienbusiness ausgeschlossen).", p: "Bann 30 Tage", a: ["ban:30"] },
       { n: "1.6", t: "Echtgeldhandel", d: "Der Versuch, Spiel-Eigentum für Echtgeld zu verkaufen/kaufen ist verboten.", p: "Permanenter Bann", a: ["perm"], k: "rmt echtgeld" },
       { n: "1.7", t: "Geschenk über 5 Mio", d: "Es ist verboten, Eigentum als Geschenk zu übertragen, dessen Gesamtbetrag 5.000.000$ übersteigt (Sie dürfen 5.000.000$ erhalten und 5.000.000$ pro Tag überweisen.) (Es ist erlaubt, Geld vom/auf das Familienguthaben abzuheben/einzuzahlen.)", p: "Bann 60 Tage", a: ["ban:60"], k: "überweisung geld" },
@@ -42,7 +43,7 @@ window.MIRAGE = {
       { n: "6.8", t: "Respektlos gegen Bewusstlose", d: "Es ist verboten, untypische oder respektlose Handlungen gegenüber bewusstlosen Personen durchzuführen (z. B. Spucken, sexuelle Animationen, Fotos machen usw.).", p: "Bann 7 Tage – Permanent", a: ["ban:7", "perm"] },
       { n: "6.9", t: "Sexuelle Handlungen", d: "Es ist verboten, sexuelle Handlungen an einer Person vorzunehmen. Wenn du Opfer einer sexuellen Belästigung (RP-Vergewaltigung) wirst, hast du die Erlaubnis von dort zu flüchten.", p: "Bann 60 Tage – Permanent", a: ["ban:60", "perm"] },
       { n: "6.10", t: "IC nach OOC verlagert", d: "Es ist verboten, IC-Situationen in den OOC-Bereich zu verlagern (z.B. jemanden in Discord-Chats in Bezug auf eine IC-Situation zu beleidigen). Jeder Vorfall dieser Art wird zusätzlich mit einer Discord-Strafe bestraft.", p: "Bann 1-7 Tage", a: ["ban:1-7"], k: "discord" },
-      { n: "6.11", t: "Twink auf Gegenseite", d: "Es ist verboten, mit einem Twink-Account für die andere Seite zu spielen. Wenn dein Hauptaccount Mitglied einer legalen Organisation (Staat) ist, darf dein Twink auch nur Mitglied einer staatlichen Organisation sein, genauso wie mit der illegalen Organisation.", p: "Bann für beide Accounts 1-7 Tage", a: ["ban:1-7"], k: "twink" },
+      { n: "6.11", t: "Twink auf Gegenseite", d: "Es ist verboten, mit einem Twink-Account für die andere Seite zu spielen. Wenn dein Hauptaccount Mitglied einer legalen Organisation (Staat) ist, darf dein Twink auch nur Mitglied einer staatlichen Organisation sein, genauso wie mit der illegalen Organisation.", p: "Bann für beide Accounts 1-7 Tage", a: ["ban:1-7@Hauptaccount + Twink"], k: "twink" },
       { n: "6.12", t: "EMS belästigt", d: "Das Belästigen von EMS-Mitarbeitern im Dienst oder das unangemessene Verhalten gegenüber EMS-Mitarbeitern ist verboten. Ausnahme: Der EMS-Mitarbeiter war respektlos.", p: "Bann 1-7 Tage", a: ["ban:1-7"], k: "medic" },
       { n: "6.13", t: "Mercy Killing", d: "Es ist verboten, eine Person zu töten, die bewusstlos ist, um ihr zu helfen, eine RP-Situation zu vermeiden (Mercy Killing).", p: "Warn", a: ["warn"], k: "mk" },
       { n: "6.14", t: "Geld unerlaubt gestohlen", d: "Jegliche illegalen Gegenstände dürfen geklaut werden. Geld darf nur über die Systemfunktion von Gangs/inoffiziellen Familien gestohlen werden.", p: "Bann 1-7 Tage", a: ["ban:1-7"], k: "raub ausrauben" },
