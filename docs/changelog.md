@@ -26,3 +26,4 @@ up: "[[README]]"
 - 2026-12-11: docs/forum.md mit allen Forum-Links (generiert).
 - 2026-12-11: Befehle Stufe 3 (Server Admin 1/2, 13 Befehle) ergänzt. /warn + /unwarn jetzt bestätigt.
 - 2026-12-11: Befehle Stufe 4 (Server Admin 2/2, 22 Befehle) ergänzt. /ban + /unban jetzt bestätigt.
+- 2026-12-11: Klick auf Logo/Titel führt zur Startseite (Strafen).
