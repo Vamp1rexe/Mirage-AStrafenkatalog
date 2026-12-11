@@ -22,7 +22,7 @@ Repo: github.com/Vamp1rexe/Mirage-AStrafenkatalog (public, GitHub Pages). Einzig
 | Mods erlaubt/verboten | [[regeln/mods]] |
 | Zeiten, Limits, Liste aller Greenzonen | [[infos]] |
 | Ticket-Antworten (`/ans`) | [[tickets]] |
-| Admin-Befehle Stufe 1 + 2 | [[befehle]] |
+| Admin-Befehle Stufe 1-3 | [[befehle]] |
 | Alle Forum-Links (Regel-Threads) | [[forum]] |
 | Änderungen | [[changelog]] |
 | Offene Punkte | [[todo]] |

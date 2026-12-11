@@ -51,3 +51,21 @@ Generiert aus `data.js`.
 | `/unjail` | Spieler aus dem Knast entlassen (Admin-Jail + Warn-Jail): /unjail <account-id> <Grund> |
 | `/unmute` | Spieler mit Grund entmuten |
 | `/unre` | Beobachten beenden |
+
+## Stufe 3 · Server Admin 1/2
+
+| Befehl | Funktion |
+|--------|----------|
+| `/clearwanted` | Wanted-Sterne löschen: /clearwanted <Account-ID\|0> |
+| `/dl` | Car-ID Anzeige für Fahrzeuge ein-/ausschalten |
+| `/getcarhere` | Fahrzeug zu dir teleportieren: /getcarhere [carid] |
+| `/getcarinv` | Fahrzeug-Inventar öffnen: /getcarinv [carid] |
+| `/gotocar` | Zum Fahrzeug teleportieren: /gotocar [carid] |
+| `/idchange` | Temporäre Spieler-ID: /idchange <Account-ID> <ID\|reset> |
+| `/mgverify` | Miragram: blauer Haken an/aus: /mgverify <Miragram-Name> |
+| `/pczone` | PC Check Zone umschalten: /pczone <ID> |
+| `/setorg` | Dauerhafte Orga-Zuweisung: /setorg <Account-ID> <Org-ID> |
+| `/setwanted` | Wanted-Sterne setzen: /setwanted <Account-ID\|0> <0-5> |
+| `/templeader` | Dich selbst temporär als Leader einer Orga setzen: /templeader [Orga] \| /templeader 0 = zurück |
+| `/unwarn` | Letzte aktive Verwarnung mit Grund entfernen |
+| `/warn` | Spieler verwarnen und in Warn-Jail setzen |

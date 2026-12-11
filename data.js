@@ -287,6 +287,21 @@ window.MIRAGE = {
       { c: "/unjail", d: "Spieler aus dem Knast entlassen (Admin-Jail + Warn-Jail): /unjail <account-id> <Grund>" },
       { c: "/unmute", d: "Spieler mit Grund entmuten" },
       { c: "/unre", d: "Beobachten beenden" }
+    ]},
+    { name: "Stufe 3 · Server Admin 1/2", commands: [
+      { c: "/clearwanted", d: "Wanted-Sterne löschen: /clearwanted <Account-ID|0>" },
+      { c: "/dl", d: "Car-ID Anzeige für Fahrzeuge ein-/ausschalten" },
+      { c: "/getcarhere", d: "Fahrzeug zu dir teleportieren: /getcarhere [carid]" },
+      { c: "/getcarinv", d: "Fahrzeug-Inventar öffnen: /getcarinv [carid]" },
+      { c: "/gotocar", d: "Zum Fahrzeug teleportieren: /gotocar [carid]" },
+      { c: "/idchange", d: "Temporäre Spieler-ID: /idchange <Account-ID> <ID|reset>" },
+      { c: "/mgverify", d: "Miragram: blauer Haken an/aus: /mgverify <Miragram-Name>" },
+      { c: "/pczone", d: "PC Check Zone umschalten: /pczone <ID>" },
+      { c: "/setorg", d: "Dauerhafte Orga-Zuweisung: /setorg <Account-ID> <Org-ID>" },
+      { c: "/setwanted", d: "Wanted-Sterne setzen: /setwanted <Account-ID|0> <0-5>" },
+      { c: "/templeader", d: "Dich selbst temporär als Leader einer Orga setzen: /templeader [Orga] | /templeader 0 = zurück" },
+      { c: "/unwarn", d: "Letzte aktive Verwarnung mit Grund entfernen" },
+      { c: "/warn", d: "Spieler verwarnen und in Warn-Jail setzen" }
     ]}
   ],
   // Ticket-Antworten: Kopier-Symbol = nur Text, Button /ans = "/ans <ID> <Text>".

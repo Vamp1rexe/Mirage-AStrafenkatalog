@@ -24,3 +24,4 @@ up: "[[README]]"
 - 2026-12-11: Header zweizeilig (Titel + Menü, darunter Suche + ID). Handy: Deckblatt "Nur am PC".
 - 2026-12-11: Doku aktualisiert: website.md, infos.md, tickets.md (generiert), README/CLAUDE.md auf Stand.
 - 2026-12-11: docs/forum.md mit allen Forum-Links (generiert).
+- 2026-12-11: Befehle Stufe 3 (Server Admin 1/2, 13 Befehle) ergänzt. /warn + /unwarn jetzt bestätigt.
