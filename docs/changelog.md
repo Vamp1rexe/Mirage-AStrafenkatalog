@@ -16,3 +16,4 @@ up: "[[README]]"
 - 2026-12-11: Filter nach Bereich, Seite Tickets (Antwort-Bausteine /ans), Seite Infos (Zeiten/Limits + Greenzone-Check), Seitenleiste "Zuletzt kopiert" mit [undo].
 - 2026-12-11: Ticket-Antworten lockerer, Text pur kopierbar + Button /ans.
 - 2026-12-11: Suchbegriffe werden in den Treffern gelb markiert.
+- 2026-12-11: Rechner "Mehrere Verstöße" (Seitenleiste, Summe pro Strafart), Spieler-ID merken (abschaltbar, localStorage).

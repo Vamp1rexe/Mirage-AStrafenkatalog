@@ -8,6 +8,7 @@
 <style>
   :root { --bg:#0a0a0a; --card:#101112; --line:#1f2124; --txt:#f2f2f2; --mut:#8b8f94; --acc:#46b1ff; --ok:#3ecf7a; }
   * { box-sizing: border-box; }
+  [hidden] { display:none !important; }
   body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.5 Inter, "Segoe UI", system-ui, sans-serif; }
   header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 16px; }
   .bar { max-width:1100px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
@@ -26,6 +27,19 @@
   aside { position:sticky; top:76px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; max-height:calc(100vh - 96px); overflow:auto; }
   aside h3 { margin:0 0 10px; font-size:14px; color:var(--acc); display:flex; justify-content:space-between; align-items:center; }
   aside h3 button { background:none; color:var(--mut); font-size:12px; padding:0; font-weight:600; }
+  .pidbox { display:flex; align-items:center; gap:6px; color:var(--mut); font-size:12px; }
+  .pidbox label { display:flex; align-items:center; gap:4px; cursor:pointer; white-space:nowrap; }
+  .pick { margin-left:8px; background:transparent; color:var(--mut); border:1px solid var(--line); padding:2px 8px; font-size:12px; }
+  .pick:hover { color:var(--acc); border-color:var(--acc); }
+  .pick.on { background:var(--acc); color:#06121c; border-color:var(--acc); }
+  #multi { margin-bottom:16px; }
+  .mi { border-top:1px solid var(--line); padding:6px 0; font-size:13px; }
+  .mi .x { float:right; background:none; color:var(--mut); padding:0 4px; }
+  .mi .x:hover { color:#ff7b7b; }
+  .mi select { margin-top:4px; padding:3px 6px; font-size:12px; }
+  .total { border-top:2px solid #16324a; margin-top:6px; padding-top:8px; }
+  .total .row { padding:6px; margin-top:6px; }
+  .total code { font-size:12px; }
   .hist { border-top:1px solid var(--line); padding:8px 0; display:flex; gap:8px; align-items:center; }
   .hist code { flex:1; font:12px/1.4 ui-monospace, Consolas, monospace; color:#c9ccd1; word-break:break-all; }
   .hist time { display:block; color:var(--mut); font:11px system-ui; }
@@ -92,7 +106,7 @@
 <header><div class="bar">
   <h1><img src="https://www.gta5mirage.com/MirageRP-Logo.png" alt="">Mirage <span>Strafenkatalog</span></h1>
   <input id="q" type="search" placeholder="Suchen: fail rp, car ramming, rk, dm, greenzone, §1.7 ..." autofocus>
-  <input id="pid" placeholder="Spieler-ID">
+  <span class="pidbox"><input id="pid" placeholder="Spieler-ID"><label title="ID im Browser speichern, bleibt nach Reload"><input type="checkbox" id="pidkeep"> merken</label></span>
   <nav><a href="#">Strafen</a><a href="#tickets">Tickets</a><a href="#infos">Infos</a><a href="#befehle">Befehle</a></nav>
 </div></header>
 <div class="layout">
@@ -106,7 +120,7 @@
   </div>
   <div id="page-befehle" class="page" hidden><div id="cmds"></div></div>
 </main>
-<aside><h3>Zuletzt kopiert <button id="histclear" title="Verlauf leeren">leeren</button></h3><div id="hist"></div></aside>
+<aside><div id="multi" hidden></div><h3>Zuletzt kopiert <button id="histclear" title="Verlauf leeren">leeren</button></h3><div id="hist"></div></aside>
 </div>
 <footer>Quelle: Mirage-Forum · Stand 11.12.2026. Bei Abweichungen gilt immer die aktuelle Forumsregel.</footer>
 <!-- ?v= bei jeder Änderung an data.js hochzählen, sonst lädt der Browser die alte Version -->
@@ -154,10 +168,9 @@ function copy(text, btn) {
 }
 
 const pid = () => $("#pid").value.trim() || "ID";
-function build(rule, act, n, rep) {
-  const g = `§${rule.n} ${rule.t}${rep > 1 ? ` (${rep}. Vergehen)` : ""}`;
-  return TPL[act].cmd.replace("{id}", pid()).replace("{n}", n).replace("{g}", g);
-}
+const fill = (tpl, n, g) => tpl.replace("{id}", pid()).replace("{n}", n).replace("{g}", g);
+const grund = (rule, rep) => `§${rule.n} ${rule.t}${rep > 1 ? ` (${rep}. Vergehen)` : ""}`;
+function build(rule, act, n, rep) { return fill(TPL[act].cmd, n, grund(rule, rep)); }
 const undoOf = (rule, act) => UNDO[act] ? UNDO[act].replace("{id}", pid()).replace("{g}", `§${rule.n} ${rule.t}`) : "";
 
 // Eine Zeile pro Strafe: Label, fertiger Befehl, Kopier-Symbol. Mit Dauer: Zeilen für 1./2./3. Vergehen.
@@ -200,7 +213,7 @@ function render() {
   const hits = ALL.map((r, i) => ({ r, i, s: score(r) + (phrase && flat(norm(r.t)).includes(phrase) ? 3 : 0) })).filter(h => h.s >= 0 && (!cat || h.r.th.key === cat)).sort((a, b) => b.s - a.s);
   $("#list").innerHTML = hits.length ? hits.map(({ r, i }) => `
     <div class="rule">
-      <div class="head"><span class="par">${/^\d/.test(r.n) ? "§" : ""}${esc(r.n)}</span><span class="t">${hl(r.t)}</span>
+      <div class="head"><span class="par">${/^\d/.test(r.n) ? "§" : ""}${esc(r.n)}</span><span class="t">${hl(r.t)}</span>${r.a.length ? `<button class="pick${picks.some(p => p.i === i) ? " on" : ""}" data-pick="${i}" title="Für mehrere Verstöße zusammenrechnen">+ Mehrfach</button>` : ""}
         <span class="src"><a href="${r.th.url}" target="_blank" rel="noopener">${esc(r.th.name)}</a></span></div>
       ${Array.isArray(r.d) ? `<ul class="d ${r.c || ""}">${r.d.map(x => `<li>${hl(x)}</li>`).join("")}</ul>` : `<div class="d">${hl(r.d)}</div>`}
       ${r.p ? `<div class="p">Strafe: <b>${hl(r.p)}</b></div>` : ""}
@@ -224,6 +237,47 @@ document.addEventListener("click", e => {
     renderHist();
   }
 });
+// Mehrere Verstöße: gewählte Regeln zusammenrechnen.
+// shortcut: Summe pro Strafart ist eigene Annahme (Forum §7.2: Ermessen). Perma schlägt alles.
+let picks = [];
+function opts(r) {
+  return r.a.map(a => { const [type, range] = a.split(":"); return { type, base: range ? +range.split("-")[0] : 0 }; });
+}
+function renderMulti() {
+  const box = $("#multi");
+  box.hidden = !picks.length;
+  if (!picks.length) { box.innerHTML = ""; return; }
+  const items = picks.map(p => { const r = ALL[p.i], o = opts(r)[p.a]; return { r, p, type: o.type, n: Math.round(o.base * REPEAT[p.v]), g: grund(r, p.v) }; });
+  const list = items.map(({ r, p }, k) => `<div class="mi"><button class="x" data-unpick="${k}" title="Entfernen">✕</button><b>§${esc(r.n)}</b> ${esc(r.t)}<br>
+    <select data-k="${k}" data-f="a">${opts(r).map((o, j) => `<option value="${j}"${j === p.a ? " selected" : ""}>${TPL[o.type].label}${o.base ? " " + o.base + " " + TPL[o.type].unit : ""}</option>`).join("")}</select>
+    <select data-k="${k}" data-f="v">${[1, 2, 3].map(v => `<option value="${v}"${v === p.v ? " selected" : ""}>${v}. Mal</option>`).join("")}</select></div>`).join("");
+  const perm = items.filter(x => x.type === "perm");
+  const groups = perm.length ? { perm } : items.reduce((m, x) => ((m[x.type] ||= []).push(x), m), {});
+  const total = Object.entries(groups).map(([type, xs]) => {
+    const n = xs.reduce((s, x) => s + x.n, 0) || "", g = xs.map(x => x.g).join(" + ");
+    const cmd = fill(TPL[type].cmd, n, g), undo = UNDO[type] ? fill(UNDO[type], "", xs.map(x => `§${x.r.n} ${x.r.t}`).join(" + ")) : "";
+    return `<div class="row"><code>${esc(cmd)}</code>${copyBtn(cmd, undo)}</div>`;
+  }).join("");
+  box.innerHTML = `<h3>Mehrere Verstöße <button id="multiclear">leeren</button></h3>${list}<div class="total"><b>Gesamt</b>${total}</div>`;
+}
+document.addEventListener("click", e => {
+  const t = e.target;
+  if (t.dataset.pick !== undefined) {
+    const i = +t.dataset.pick, k = picks.findIndex(p => p.i === i);
+    k < 0 ? picks.push({ i, a: 0, v: 1 }) : picks.splice(k, 1);
+    t.classList.toggle("on", k < 0); renderMulti();
+  } else if (t.dataset.unpick !== undefined) { picks.splice(+t.dataset.unpick, 1); render(); renderMulti(); }
+  else if (t.id === "multiclear") { picks = []; render(); renderMulti(); }
+});
+$("#multi").addEventListener("change", e => { const s = e.target; picks[+s.dataset.k][s.dataset.f] = +s.value; renderMulti(); });
+
+// Spieler-ID merken (localStorage, abschaltbar).
+$("#pidkeep").checked = localStorage.getItem("mirage-pidkeep") === "1";
+if ($("#pidkeep").checked) $("#pid").value = localStorage.getItem("mirage-pid") || "";
+const savePid = () => { localStorage.setItem("mirage-pidkeep", $("#pidkeep").checked ? "1" : "0");
+  $("#pidkeep").checked ? localStorage.setItem("mirage-pid", $("#pid").value) : localStorage.removeItem("mirage-pid"); };
+$("#pidkeep").addEventListener("change", savePid);
+
 $("#histclear").addEventListener("click", () => { hist = []; renderHist(); });
 renderHist();
 
@@ -249,12 +303,12 @@ $("#cmds").innerHTML = MIRAGE.levels.map(l => `<h2>${esc(l.name)} · ${l.command
   l.commands.map(c => `<tr><td>${c.c}</td><td>${esc(c.d)}</td><td>${copyBtn(c.c)}</td></tr>`).join("") + "</table>").join("");
 
 $("#q").addEventListener("input", render);
-$("#pid").addEventListener("input", () => { render(); renderReplies(); });
+$("#pid").addEventListener("input", () => { savePid(); render(); renderReplies(); renderMulti(); });
 function page() {
   const p = location.hash.slice(1) || "strafen";
   document.querySelectorAll(".page").forEach(el => el.hidden = el.id !== "page-" + p);
   $("#q").hidden = p !== "strafen";
-  $("#pid").hidden = p !== "strafen" && p !== "tickets";
+  $(".pidbox").hidden = p !== "strafen" && p !== "tickets";
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", (a.getAttribute("href").slice(1) || "strafen") === p));
 }
 addEventListener("hashchange", page);
