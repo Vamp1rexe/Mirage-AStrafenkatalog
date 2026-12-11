@@ -23,10 +23,11 @@ Repo: github.com/Vamp1rexe/Mirage-AStrafenkatalog (public, GitHub Pages). Einzig
 | Zeiten, Limits, Liste aller Greenzonen | [[infos]] |
 | Ticket-Antworten (`/ans`) | [[tickets]] |
 | Admin-Befehle Stufe 1 + 2 | [[befehle]] |
+| Alle Forum-Links (Regel-Threads) | [[forum]] |
 | Änderungen | [[changelog]] |
 | Offene Punkte | [[todo]] |
 
-`regeln/*`, `infos`, `tickets`, `befehle` sind generiert - nicht von Hand ändern.
+`regeln/*`, `infos`, `tickets`, `befehle`, `forum` sind generiert - nicht von Hand ändern.
 
 ## Pflege
 

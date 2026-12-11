@@ -63,4 +63,22 @@ ${infos.map(c => `## ${c.name}\n\n| Regel | Quelle |\n|-------|--------|\n` + c.
 
 ${Object.entries(greenzones).map(([k, v]) => `- **${k}:** ${v.join(", ")}`).join("\n")}
 `);
+// Forum-Links: ein Eintrag pro Thread (Allgemeine Regeln + RP-Begriffe teilen sich thread/245).
+const urls = [...new Map(threads.map(t => [t.url, threads.filter(x => x.url === t.url).map(x => x.name).join(" + ")])).entries()];
+writeFileSync("docs/forum.md", `---
+tags: [mirage, forum]
+up: "[[README]]"
+---
+
+# Forum-Links
+
+Generiert aus \`data.js\`. Quelle aller Regeln: Mirage-Forum, DE | Server #1 > Server Regeln.
+
+- Forum Startseite: https://www.gta5mirage.com/forum
+- DE Server #1: https://www.gta5mirage.com/forum/de-server-1
+
+| Thread | Link |
+|--------|------|
+${urls.map(([u, n]) => `| ${n} | ${u} |`).join("\n")}
+`);
 console.log(`${threads.length} Regel-Dateien, ${threads.reduce((s, t) => s + t.rules.length, 0)} Regeln, ${levels.map(l => l.commands.length).join("+")} Befehle`);
