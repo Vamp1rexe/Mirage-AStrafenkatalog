@@ -26,7 +26,8 @@
   .p b { color:var(--txt); }
   .acts { display:flex; flex-direction:column; gap:6px; margin-top:8px; }
   .row { display:flex; align-items:center; gap:10px; background:#1d2027; border:1px solid var(--line); border-radius:6px; padding:6px 6px 6px 10px; }
-  .lbl { min-width:140px; font-weight:600; white-space:nowrap; }
+  .lbl { flex:none; width:230px; font-weight:600; white-space:nowrap; }
+  @media (max-width:700px) { .row { flex-wrap:wrap; } .lbl { width:100%; } }
   .row code { flex:1; color:#c9ccd1; font:13px/1.4 ui-monospace, Consolas, monospace; word-break:break-all; }
   .ico { background:transparent; border:1px solid var(--line); color:var(--txt); padding:6px; display:flex; }
   .ico:hover { border-color:var(--acc); color:var(--acc); }
