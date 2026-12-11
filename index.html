@@ -114,8 +114,8 @@
   <nav><a href="#">Strafen</a><a href="#tickets">Tickets</a><a href="#infos">Infos</a><a href="#befehle">Befehle</a></nav>
 </div>
 <div class="tools">
-  <input id="q" type="search" placeholder="Suchen: fail rp, car ramming, rk, dm, greenzone, §1.7 ..." autofocus>
-  <span class="pidbox"><input id="pid" placeholder="Spieler-ID"><label title="ID im Browser speichern, bleibt nach Reload"><input type="checkbox" id="pidkeep"> merken</label></span>
+  <input id="q" type="search"placeholder="Suchen: fail rp, car ramming, rk, dm, greenzone, §1.7 ..." autofocus>
+  <span class="pidbox"><input id="pid" placeholder="Spieler-ID"><label title="ID im Browser speichern, bleibt nach Reload"><input type="checkbox" id="pidkeep"> merken</label><button id="reset" title="Suche, Kategorie und Spieler-ID zurücksetzen">Reset</button></span>
 </div></header>
 <div class="layout">
 <main>
@@ -284,6 +284,12 @@ $("#cmds").innerHTML = MIRAGE.levels.map(l => `<h2>${esc(l.name)} · ${l.command
 
 $("#q").addEventListener("input", render);
 $("#pid").addEventListener("input", () => { savePid(); render(); renderReplies(); });
+$("#reset").addEventListener("click", () => {
+  $("#q").value = ""; $("#pid").value = ""; cat = "";
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", !c.dataset.cat));
+  $("#pid").dispatchEvent(new Event("input"));
+  $("#q").focus();
+});
 function page() {
   const p = location.hash.slice(1) || "strafen";
   document.querySelectorAll(".page").forEach(el => el.hidden = el.id !== "page-" + p);
