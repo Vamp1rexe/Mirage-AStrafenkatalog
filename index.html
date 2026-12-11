@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirage Strafenkatalog</title>
+<style>
+  :root { --bg:#0e0f12; --card:#16181d; --line:#262a31; --txt:#e6e6e6; --mut:#9aa0a6; --acc:#e0b04a; --ok:#4caf7a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.5 system-ui, sans-serif; }
+  header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 16px; }
+  .bar { max-width:1100px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  h1 { font-size:18px; margin:0 12px 0 0; color:var(--acc); }
+  input, select { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:8px 10px; font:inherit; }
+  #q { flex:1; min-width:220px; font-size:16px; }
+  #pid { width:110px; }
+  main { max-width:1100px; margin:0 auto; padding:16px; }
+  .rule { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:10px; }
+  .head { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+  .par { color:var(--acc); font-weight:700; }
+  .t { font-weight:600; }
+  .src { margin-left:auto; color:var(--mut); font-size:13px; }
+  .src a { color:var(--mut); }
+  .d { color:#c9ccd1; margin:6px 0; }
+  .p { color:var(--mut); font-size:14px; }
+  .p b { color:var(--txt); }
+  .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .act { display:flex; align-items:center; gap:6px; background:#1d2027; border:1px solid var(--line); border-radius:6px; padding:4px 6px 4px 10px; }
+  .act input { width:72px; padding:4px 6px; }
+  button { background:var(--acc); color:#111; border:0; border-radius:5px; padding:6px 12px; font-weight:700; cursor:pointer; }
+  button.done { background:var(--ok); }
+  h2 { font-size:16px; color:var(--acc); margin:28px 0 10px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; }
+  td { padding:8px 12px; border-top:1px solid var(--line); }
+  td:first-child { font-weight:700; white-space:nowrap; }
+  td:nth-child(2) { color:var(--mut); }
+  td:last-child { text-align:right; }
+  .empty { color:var(--mut); padding:20px 0; }
+  footer { max-width:1100px; margin:0 auto; padding:16px; color:var(--mut); font-size:13px; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1>Mirage Strafenkatalog</h1>
+  <input id="q" type="search" placeholder="Suchen: fail rp, car ramming, rk, dm, greenzone, §1.7 ..." autofocus>
+  <input id="pid" placeholder="Spieler-ID">
+  <select id="rep" title="Wievieltes Vergehen?">
+    <option value="1">1. Vergehen</option>
+    <option value="2">2. Vergehen</option>
+    <option value="3">3. Vergehen</option>
+  </select>
+</div></header>
+<main>
+  <div id="list"></div>
+  <h2>Befehle Stufe 1</h2>
+  <table id="cmds"></table>
+</main>
+<footer>Quelle: Mirage-Forum · Stand 11.12.2026. Bei Abweichungen gilt immer die aktuelle Forumsregel.</footer>
+<script src="data.js"></script>
+<script>
+// Befehls-Vorlagen. {id} = Spieler-ID, {n} = Minuten/Tage, {g} = Grund.
+// shortcut: ban/perm/warn sind nicht in der Stufe-1-Liste, Syntax ungeprüft. Anpassen, sobald bekannt.
+const TPL = {
+  jail:  { label: "Jail",       unit: "Min",  cmd: "/jail {id} {n} {g}" },
+  ban:   { label: "Bann",       unit: "Tage", cmd: "/ban {id} {n} {g}" },
+  perm:  { label: "Perma-Bann", cmd: "/ban {id} perm {g}" },
+  warn:  { label: "Warn",       cmd: "/warn {id} {g}" },
+  kick:  { label: "Kick",       cmd: "/kick {id} {g}" },
+  rmute: { label: "Ticket-Mute", unit: "Min", cmd: "/rmute {id} {n} {g}" }
+};
+// Faktor pro Wiederholung (§7.2: härtere Strafe im Ermessen). 120 Min -> 2. Mal 300 Min.
+const REPEAT = { 1: 1, 2: 2.5, 3: 5 };
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+const ALL = MIRAGE.threads.flatMap(th => th.rules.map(r => ({ ...r, th,
+  hay: norm([th.name, "§" + r.n, r.t, r.d, r.p, r.k || ""].join(" ")) })));
+
+function copy(text, btn) {
+  const ok = () => { btn.textContent = "Kopiert"; btn.classList.add("done");
+    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1200); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok);
+  else { const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); ok(); }
+}
+
+function build(rule, act, n) {
+  const rep = +$("#rep").value;
+  const g = `§${rule.n} ${rule.t}${rep > 1 ? ` (${rep}. Vergehen)` : ""} | ${rule.th.url}`;
+  return TPL[act].cmd.replace("{id}", $("#pid").value.trim() || "ID").replace("{n}", n).replace("{g}", g);
+}
+
+function actHtml(rule, i, a) {
+  const [type, range] = a.split(":");
+  const tpl = TPL[type];
+  let num = "";
+  if (range) {
+    const min = +range.split("-")[0];
+    const val = Math.round(min * REPEAT[$("#rep").value]);
+    num = `<input type="number" min="1" value="${val}" title="Bereich laut Regel: ${range}"> ${tpl.unit}${range.includes("-") ? ` <small>(${range})</small>` : ""}`;
+  }
+  return `<span class="act" data-r="${i}" data-a="${type}">${tpl.label} ${num}<button>Copy</button></span>`;
+}
+
+function render() {
+  const words = norm($("#q").value).split(/\s+/).filter(Boolean);
+  const hits = ALL.map((r, i) => ({ r, i })).filter(({ r }) =>
+    words.every(w => r.hay.includes(w) || r.hay.replace(/[^a-z0-9]/g, "").includes(w.replace(/[^a-z0-9]/g, ""))));
+  $("#list").innerHTML = hits.length ? hits.map(({ r, i }) => `
+    <div class="rule">
+      <div class="head"><span class="par">§${esc(r.n)}</span><span class="t">${esc(r.t)}</span>
+        <span class="src"><a href="${r.th.url}" target="_blank" rel="noopener">${esc(r.th.name)}</a></span></div>
+      <div class="d">${esc(r.d)}</div>
+      ${r.p ? `<div class="p">Strafe: <b>${esc(r.p)}</b></div>` : ""}
+      ${r.a.length ? `<div class="acts">${r.a.map(a => actHtml(r, i, a)).join("")}</div>` : ""}
+    </div>`).join("") : `<div class="empty">Nichts gefunden.</div>`;
+}
+
+$("#list").addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON") return;
+  const box = e.target.closest(".act");
+  const n = box.querySelector("input")?.value || "";
+  copy(build(ALL[box.dataset.r], box.dataset.a, n), e.target);
+});
+
+$("#cmds").innerHTML = MIRAGE.commands.map(c =>
+  `<tr><td>${c.c}</td><td>${esc(c.d)}</td><td><button data-c="${c.c}">Copy</button></td></tr>`).join("");
+$("#cmds").addEventListener("click", e => { if (e.target.dataset.c) copy(e.target.dataset.c, e.target); });
+
+$("#q").addEventListener("input", render);
+$("#rep").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>
