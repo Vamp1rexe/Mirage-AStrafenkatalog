@@ -59,6 +59,7 @@
   ul.d li::before { content:""; position:absolute; left:2px; top:11px; width:7px; height:7px; border-radius:50%; background:var(--acc); }
   ul.d.no li::before { background:#ff5a5a; }
   ul.d.ok li::before { background:var(--ok); }
+  mark { background:#ffe14a; color:#111; border-radius:2px; padding:0 1px; }
   .p { color:var(--mut); font-size:14px; }
   .p b { color:var(--txt); }
   .acts { display:flex; flex-direction:column; gap:6px; margin-top:8px; }
@@ -109,7 +110,7 @@
 </div>
 <footer>Quelle: Mirage-Forum · Stand 11.12.2026. Bei Abweichungen gilt immer die aktuelle Forumsregel.</footer>
 <!-- ?v= bei jeder Änderung an data.js hochzählen, sonst lädt der Browser die alte Version -->
-<script src="data.js?v=6"></script>
+<script src="data.js?v=7"></script>
 <script>
 // Befehls-Vorlagen. {id} = Spieler-ID, {n} = Minuten/Tage, {g} = Grund.
 // shortcut: ban/perm/warn sind nicht in der Stufe-1-Liste, Syntax ungeprüft. Anpassen, sobald bekannt.
@@ -193,13 +194,16 @@ function render() {
     return r.hay.includes(w) || flat(r.hay).includes(flat(w)) ? s + 1 : -1e9;
   }, 0);
   const phrase = flat(words.join(""));
+  // Suchwörter im Text gelb markieren. shortcut: ohne Akzent-Toleranz (ä findet nicht a).
+  const re = words.length ? new RegExp("(" + words.map(w => esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi") : null;
+  const hl = s => re ? esc(s).replace(re, "<mark>$1</mark>") : esc(s);
   const hits = ALL.map((r, i) => ({ r, i, s: score(r) + (phrase && flat(norm(r.t)).includes(phrase) ? 3 : 0) })).filter(h => h.s >= 0 && (!cat || h.r.th.key === cat)).sort((a, b) => b.s - a.s);
   $("#list").innerHTML = hits.length ? hits.map(({ r, i }) => `
     <div class="rule">
-      <div class="head"><span class="par">${/^\d/.test(r.n) ? "§" : ""}${esc(r.n)}</span><span class="t">${esc(r.t)}</span>
+      <div class="head"><span class="par">${/^\d/.test(r.n) ? "§" : ""}${esc(r.n)}</span><span class="t">${hl(r.t)}</span>
         <span class="src"><a href="${r.th.url}" target="_blank" rel="noopener">${esc(r.th.name)}</a></span></div>
-      ${Array.isArray(r.d) ? `<ul class="d ${r.c || ""}">${r.d.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<div class="d">${esc(r.d)}</div>`}
-      ${r.p ? `<div class="p">Strafe: <b>${esc(r.p)}</b></div>` : ""}
+      ${Array.isArray(r.d) ? `<ul class="d ${r.c || ""}">${r.d.map(x => `<li>${hl(x)}</li>`).join("")}</ul>` : `<div class="d">${hl(r.d)}</div>`}
+      ${r.p ? `<div class="p">Strafe: <b>${hl(r.p)}</b></div>` : ""}
       ${r.a.length ? `<div class="acts">${r.a.map(a => actHtml(r, a)).join("")}</div>` : ""}
     </div>`).join("") : `<div class="empty">Nichts gefunden.</div>`;
 }
